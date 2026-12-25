@@ -1,0 +1,3439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>AMK(FBISE) | Computer Science Grade 12: Complete Chapter-Wise Compendium — by AMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #f3f6fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #e9eef7;
+      --surface-container-high: #d6deed;
+
+      /* Ink */
+      --on-surface: #14213d;
+      --on-surface-variant: #4a5672;
+
+      /* Rules */
+      --outline: #1d3461;
+      --outline-variant: #d3dbea;
+
+      /* Accents */
+      --primary: #1d3461;
+      --on-primary: #ffffff;
+      --primary-container: #ffc43d;
+      --on-primary-container: #14213d;
+      --secondary: #0b6e75;
+      --secondary-soft: #e0f2f1;
+      --tertiary: #6b3fa0;
+      --tertiary-soft: #efe7f8;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #2457a6;
+      --data-2: #e09600;
+      --data-3: #0b7a69;
+      --data-4: #c2416b;
+      --data-context: #bcc6da;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e5f1eb;
+      --warning: #9a6700;
+      --focus: #2457a6;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --focus-ring: 2.5px solid var(--focus);
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-family: var(--font-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+    code, pre {
+      font-family: var(--font-label);
+    }
+
+    /* Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 65ch;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .byline-author {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Hero KPI cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Chapter Jump Directory & Study Tracker */
+    .toc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .toc-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .toc-link.reviewed {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+      padding-top: var(--space-2xs);
+    }
+    .toc-link-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.3;
+      display: block;
+    }
+    .toc-link-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-2xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-reviewed {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-reviewed:hover {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section & Chapter Structure */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--section-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .chapter-head-main {
+      flex: 1 1 500px;
+    }
+    .chapter-outcomes {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .chapter-outcomes-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+    }
+
+    /* Two-column asymmetric layout for concept + anchor */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Badges & tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-blue {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-green {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-red {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Code blocks */
+    .code-block {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--on-surface);
+    }
+
+    /* Interactive module shell */
+    .interactive-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .interactive-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .interactive-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Segmented / Option Pills inside interactive modules */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .choice-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Inputs & labels */
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    select, input[type="text"], input[type="number"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      padding-right: var(--space-xl);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Details / Progressive disclosure */
+    details.note-drawer {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.note-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--secondary);
+    }
+    details.note-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+    }
+
+    /* Tree & Concentric SVG containers */
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .tree-node-circle {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .tree-node-circle.visited {
+      fill: var(--secondary);
+      stroke: var(--secondary);
+    }
+    .tree-node-circle.current {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+    }
+    .tree-node-text {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 14px;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .tree-node-text.visited-text {
+      fill: var(--on-primary);
+    }
+
+    /* Stack & Queue visual blocks */
+    .ds-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 52px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      align-items: center;
+    }
+    .ds-cell {
+      min-width: 48px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 var(--space-sm);
+      background: var(--secondary-soft);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .ds-cell.highlight {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      color: var(--on-primary-container);
+    }
+
+    /* Quiz cards */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.incorrect {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-soft);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-soft);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Footer */
+    .compendium-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toc-panel, .interactive-box, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* AMK dashboard */
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 1rem; }
+    header h1 .amk { display:inline-block; font-size:.6em; background:var(--primary-container); color:var(--on-primary-container); padding:.15em .5em; border-radius:6px; margin-bottom:.4em; }
+    header { border-top:6px solid var(--secondary); padding-top:var(--space-md); }
+    #dash { position:fixed; inset:0 auto 0 0; width:260px; overflow-y:auto; padding:1.25rem 1rem; background:#14213d; color:#fff; display:flex; flex-direction:column; gap:1rem; z-index:50; }
+    #dash a { color:#fff; text-decoration:none; }
+    .dash-brand { font:700 1.5rem var(--font-headline); }
+    .dash-brand small { display:block; font:500 .8rem var(--font-body); color:#ffc43d; }
+    .dash-stats { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; font-size:.75rem; }
+    .dash-stats strong { display:block; font-size:1.3rem; color:#ffc43d; }
+    .dash-stats progress { grid-column:1/-1; width:100%; height:8px; accent-color:#ffc43d; }
+    #dash nav a { display:flex; gap:.6rem; padding:.45rem .6rem; border-radius:6px; font-size:.85rem; line-height:1.35; }
+    #dash nav b { color:#8fd3d1; min-width:1.4rem; }
+    #dash nav a:hover { background:#24365f; }
+    #dash nav a.active { background:#ffc43d; color:#14213d; }
+    #dash nav a.active b { color:#14213d; }
+    .dash-social, .foot-social { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .dash-social { margin-top:auto; flex-direction:column; }
+    .dash-social a, .foot-social a { padding:.55rem .9rem; border-radius:6px; font-weight:700; font-size:.85rem; text-decoration:none; }
+    a.wa { background:#0f7a43; } a.yt { background:#c4151c; }
+    .dash-social a, .foot-social a.wa, .foot-social a.yt { color:#fff; }
+    .foot-social { margin-top:var(--space-md); }
+    #dash-toggle { display:none; }
+    @media (min-width:1001px) { body { padding-left:260px; } }
+    @media (max-width:1000px) {
+      #dash { transform:translateX(-100%); visibility:hidden; padding-bottom:5rem; }
+      #dash.open { transform:none; visibility:visible; }
+      #dash-toggle { display:block; position:fixed; left:1rem; bottom:1rem; z-index:60; background:#14213d; color:#fff; border:2px solid #ffc43d; border-radius:8px; padding:.7rem 1rem; font-weight:700; }
+      .compendium-footer { padding-bottom:4rem; }
+    }
+    @media print { #dash, #dash-toggle { display:none !important; } body { padding-left:0; } }
+  </style>
+<style>
+  :root { --rounded:10px; --rounded-lg:18px; --badge-radius:20px; }
+  .hide { display:none !important; }
+  .page-grid { max-width:1100px; width:100%; }
+  .view-in { animation:in .5s cubic-bezier(.16,1,.3,1); } @keyframes in { from { opacity:0; translate:0 24px; } }
+  body header { border:0; padding:clamp(1.25rem,4vw,2.5rem); border-radius:24px; color:#fff; background:radial-gradient(circle at 85% 10%,#0b7a80,transparent 45%),linear-gradient(135deg,#0c1530,#2a2670); }
+  header h1, header p, header span, header .dossier-meta, header .byline-author { color:#fff !important; }
+  header .dossier-pill, header h1 .amk { color:#14213d !important; background:#ffc43d; }
+  #orb { display:block; width:100%; height:clamp(280px,42vw,430px); touch-action:pan-y; cursor:grab; }
+  .hint { text-align:center; font-size:.8rem; opacity:.8; margin:0 auto; }
+  .banner { display:block; width:100%; height:clamp(220px,34vw,340px); border-radius:24px; margin-bottom:1.5rem; background:radial-gradient(circle at 50% 35%,var(--u),#0c1530 80%); box-shadow:0 30px 40px -28px var(--u); }
+  .chapter-section h2 { border-left:6px solid var(--u); padding-left:.75rem; }
+  .figure-card, .interactive-box, .quiz-card { border-radius:18px; box-shadow:0 18px 34px -24px #14213d; transition:transform .2s; }
+  .figure-card:hover { transform:translateY(-5px); }
+  .toc-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)) !important; gap:1rem !important; }
+  .toc-link { position:relative; overflow:hidden; display:flex !important; flex-direction:column; gap:.6rem; padding:1.25rem !important; min-height:170px; border:0 !important; border-radius:20px !important; background:linear-gradient(145deg,var(--u),#14213d) !important; box-shadow:0 18px 28px -20px var(--u); transition:transform .2s; }
+  .toc-link * { color:#fff !important; }
+  .toc-link .index-num { font-size:2.4rem; font-weight:700; line-height:1; background:none !important; }
+  .toc-link::after { content:""; position:absolute; right:-25px; top:-25px; width:100px; height:100px; border:14px solid #ffffff26; border-radius:28px; rotate:25deg; transition:rotate .5s; }
+  .toc-link:hover { transform:perspective(600px) rotateX(5deg) translateY(-6px); } .toc-link:hover::after { rotate:115deg; }
+  #pager { display:flex; justify-content:space-between; gap:1rem; }
+  #pager a { padding:.8rem 1.3rem; border-radius:30px; background:#14213d; color:#fff; text-decoration:none; font-weight:700; }
+  #pager a:last-child { margin-left:auto; }
+  #tabs { display:none; }
+  img, svg, canvas { max-width:100%; } pre { overflow-x:auto; }
+  button, select, input { font-size:max(16px,1em); }
+  #dash { height:100vh; height:100dvh; bottom:auto; }
+  @media (max-width:1000px) {
+    #dash-toggle { display:none !important; }
+    #tabs { display:flex; position:fixed; inset:auto 0 0 0; z-index:60; background:#14213d; padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom,0px)); gap:.3rem; }
+    #tabs > * { flex:1; min-height:48px; display:grid; place-items:center; border:0; border-radius:12px; background:transparent; color:#fff; font-weight:700; text-decoration:none; }
+    body { padding-bottom:72px; } #dash { padding-bottom:6rem; }
+  }
+  @media (max-width:700px) { .page-grid { padding:.75rem; gap:1.25rem; } .kpi-grid { grid-template-columns:1fr !important; } table { display:block; overflow-x:auto; } .interactive-box, .quiz-card { padding:.85rem !important; } }
+  @media (prefers-reduced-motion:reduce) { .view-in { animation:none; } }
+  @media print { .hide { display:revert !important; } .banner, #tabs, #pager { display:none !important; } }
+</style>
+</head>
+<body id="top">
+  <button id="dash-toggle" aria-controls="dash" aria-expanded="false">☰ Dashboard</button>
+  <aside id="dash" aria-label="Dashboard">
+    <a class="dash-brand" href="#top">AMK(FBISE)<small>Computer Science 12</small></a>
+    <div class="dash-stats">
+      <div><strong id="dash-units">0 / 8</strong>units reviewed</div>
+      <div><strong id="dash-quiz">0</strong>quiz answers</div>
+      <progress id="dash-bar" max="8" value="0" aria-label="Units reviewed"></progress>
+    </div>
+    <nav><a href="#unit-1"><b>01</b><span>Computer Systems</span></a><a href="#unit-2"><b>02</b><span>Computational Thinking &amp; Algorithms</span></a><a href="#unit-3"><b>03</b><span>Programming Fundamentals</span></a><a href="#unit-4"><b>04</b><span>Data and Analysis</span></a><a href="#unit-5"><b>05</b><span>Applications of Computer Science</span></a><a href="#unit-6"><b>06</b><span>Impacts of Computing</span></a><a href="#unit-7"><b>07</b><span>Digital Literacy</span></a><a href="#unit-8"><b>08</b><span>Entrepreneurship in Digital Age</span></a><a href="#exam-blueprint"><b>★</b><span>Exam blueprint</span></a><a href="#practice-bank"><b>?</b><span>Practice quiz</span></a></nav>
+    <div class="dash-social"><a class="wa" href="https://whatsapp.com/channel/0029VbCam5KIt5s4rZHrgM3P" target="_blank" rel="noopener">WhatsApp channel</a><a class="yt" href="https://www.youtube.com/@amk_fbise" target="_blank" rel="noopener">YouTube: @amk_fbise</a></div>
+  </aside>
+
+  <main class="page-grid">
+
+    <!-- HERO / OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Full Book Compendium</span>
+          <span class="dossier-meta">Grade 12 Computer Science · HSSC-II · National Curriculum 2022–23</span>
+        </div>
+        <span class="dossier-meta">8 Units · 137 Model Marks</span>
+      </div>
+
+      <h1><span class="amk">AMK(FBISE)</span><br>Computer Science Grade 12: Complete Chapter-Wise Compendium</h1>
+      <p class="standfirst">
+        Every unit from the Grade 12 textbook organized in sequence—combining core theory, Python and database structures, algorithm labs, exam weightings, and interactive self-checks.
+      </p>
+      <canvas id="orb" role="img" aria-label="Rotating 3D globe of the 8 units"></canvas><p class="hint">Drag to rotate · tap a number to open that unit</p>
+      <div class="byline-row">
+        <span class="byline-author">Prepared by AMK</span>
+        <span>Language: English</span>
+        <span>Sources: NBF Grade 12 Textbook, Curriculum Assessment Framework, &amp; Model Question Bank</span>
+      </div>
+    </header>
+
+    <!-- HERO KPI FIGURES -->
+    <section aria-label="Curriculum Overview Metrics">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="label">Curriculum Scope</span>
+          <span class="value">08 Units</span>
+          <span class="caption">From Human-Computer Interaction to MVP Entrepreneurship</span>
+        </div>
+        <div class="figure-card">
+          <span class="label">Model Paper Blueprint</span>
+          <span class="value">137 Marks</span>
+          <span class="caption">Knowledge 27.7% · Understanding 50.4% · Application 21.9%</span>
+        </div>
+        <div class="figure-card">
+          <span class="label">Highest-Weighted Units</span>
+          <span class="value">Units 1, 2 &amp; 4</span>
+          <span class="caption">Together account for 50% (69 marks) of the exam blueprint</span>
+        </div>
+        <div class="figure-card">
+          <span class="label">Your Study Progress</span>
+          <span class="value" id="hero-progress-val">0 / 8</span>
+          <span class="caption" id="hero-quiz-val">Quiz score: 0 answered · Saved automatically</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHAPTER DIRECTORY & PROGRESS TRACKER -->
+    <section class="toc-panel" aria-label="Chapter Navigation and Mastery Progress">
+      <div class="toc-header">
+        <div>
+          <h3>Chapter-Wise Directory &amp; Study Tracker</h3>
+          <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">Jump directly to any unit or mark chapters reviewed as you study</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudyReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Export Study Summary (CSV)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-bar-track" aria-label="Chapter completion progress">
+        <div class="progress-bar-fill" id="study-progress-fill"></div>
+      </div>
+
+      <nav class="toc-grid" aria-label="Chapters">
+        <a href="#unit-1" class="toc-link" id="toc-unit-1">
+          <span class="index-num">01</span>
+          <span>
+            <span class="toc-link-title">Computer Systems</span>
+            <span class="toc-link-meta">HCI, Usability, Security, Accessibility · 18%</span>
+          </span>
+        </a>
+        <a href="#unit-2" class="toc-link" id="toc-unit-2">
+          <span class="index-num">02</span>
+          <span>
+            <span class="toc-link-title">Computational Thinking &amp; Algorithms</span>
+            <span class="toc-link-meta">Data Structures, Trees, Big O · 16%</span>
+          </span>
+        </a>
+        <a href="#unit-3" class="toc-link" id="toc-unit-3">
+          <span class="index-num">03</span>
+          <span>
+            <span class="toc-link-title">Programming Fundamentals</span>
+            <span class="toc-link-meta">OOP, Python, File I/O, 3NF SQLite · 9%</span>
+          </span>
+        </a>
+        <a href="#unit-4" class="toc-link" id="toc-unit-4">
+          <span class="index-num">04</span>
+          <span>
+            <span class="toc-link-title">Data and Analysis</span>
+            <span class="toc-link-meta">ML Metrics, Visualization, p-Values · 16%</span>
+          </span>
+        </a>
+        <a href="#unit-5" class="toc-link" id="toc-unit-5">
+          <span class="index-num">05</span>
+          <span>
+            <span class="toc-link-title">Applications of Computer Science</span>
+            <span class="toc-link-meta">IoT, Blockchain, Cloud, Deep Learning · 12%</span>
+          </span>
+        </a>
+        <a href="#unit-6" class="toc-link" id="toc-unit-6">
+          <span class="index-num">06</span>
+          <span>
+            <span class="toc-link-title">Impacts of Computing</span>
+            <span class="toc-link-meta">2FA, Encryption, Cyber Threats · 13%</span>
+          </span>
+        </a>
+        <a href="#unit-7" class="toc-link" id="toc-unit-7">
+          <span class="index-num">07</span>
+          <span>
+            <span class="toc-link-title">Digital Literacy</span>
+            <span class="toc-link-meta">Advanced Search &amp; Digital Artifacts · 12%</span>
+          </span>
+        </a>
+        <a href="#unit-8" class="toc-link" id="toc-unit-8">
+          <span class="index-num">08</span>
+          <span>
+            <span class="toc-link-title">Entrepreneurship in Digital Age</span>
+            <span class="toc-link-meta">MVP, Soft Launch, Iteration · 4%</span>
+          </span>
+        </a>
+        <a href="#exam-blueprint" class="toc-link">
+          <span class="index-num">EX</span>
+          <span>
+            <span class="toc-link-title">Assessment Blueprint &amp; Weighting</span>
+            <span class="toc-link-meta">Marks by Domain &amp; Cognitive Level</span>
+          </span>
+        </a>
+        <a href="#practice-bank" class="toc-link">
+          <span class="index-num">QB</span>
+          <span>
+            <span class="toc-link-title">Chapter-Wise MCQ Practice Bank</span>
+            <span class="toc-link-meta">Curriculum-Aligned Self-Test</span>
+          </span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 1: COMPUTER SYSTEMS -->
+    <!-- ===================================================================== -->
+    <section id="unit-1" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 01</span>
+          <span class="dossier-meta">Domain A: Computer Systems · 30 Recommended Periods · 25 Model Marks (18%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-1" onclick="toggleUnitReviewed(1)">
+          Mark Unit 01 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>Usability, Security, and Accessibility Shape Every Digital Interaction</h2>
+          <p class="standfirst">
+            Designing dependable computing systems requires balancing ease of use, protection against unauthorized access, and inclusive design for users of all abilities.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Explain device and system <strong>usability, security, and accessibility</strong> and how they integrate.</li>
+          <li>Analyze <strong>Human-Computer Interaction (HCI)</strong> across usability, common problems, improvement methods, and ethical, social, economic, and environmental implications.</li>
+          <li>Evaluate <strong>trade-offs between usability and security</strong> and recommend cybersecurity measures balancing efficiency, cost, privacy, and ethics.</li>
+        </ul>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h3>1.1 Usability Principles &amp; Testing Methods</h3>
+          <p>
+            Usability measures how effectively, efficiently, and satisfactorily users achieve goals with a system. Six principles anchor user-friendly design: <strong>Simplicity</strong> (e.g., Google’s search homepage or Apple iPod’s click wheel), <strong>Consistency</strong> (uniform menus across Microsoft Word, Excel, and PowerPoint), <strong>Feedback</strong> (installation progress bars and cart confirmations), <strong>Error Prevention</strong> (unsaved-document prompts), <strong>Learnability</strong> (first-time tutorials), and <strong>Accessibility</strong> (VoiceOver and high-contrast, large-button TV remotes).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Testing Method</th>
+                  <th>Core Focus</th>
+                  <th>Typical Setting</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Moderated</strong></td>
+                  <td>Facilitator guides tasks and probes user behavior live</td>
+                  <td>Lab or live screen-share</td>
+                </tr>
+                <tr>
+                  <td><strong>Unmoderated</strong></td>
+                  <td>Users complete tasks independently; sessions recorded</td>
+                  <td>Remote, natural environment</td>
+                </tr>
+                <tr>
+                  <td><strong>Qualitative</strong></td>
+                  <td>Open-ended interviews capturing feelings and friction</td>
+                  <td>Post-task debriefs</td>
+                </tr>
+                <tr>
+                  <td><strong>Quantitative</strong></td>
+                  <td>Numerical benchmarks: completion time, error &amp; success rates</td>
+                  <td>Controlled menu comparisons</td>
+                </tr>
+                <tr>
+                  <td><strong>Remote</strong></td>
+                  <td>Wide geographic testing on users’ own hardware</td>
+                  <td>Cross-region rollouts</td>
+                </tr>
+                <tr>
+                  <td><strong>A/B Testing</strong></td>
+                  <td>Split traffic between two UI variants to measure conversion</td>
+                  <td>E-commerce homepages</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3>1.2 Security, CIA Triad &amp; Accessibility Solutions</h3>
+          <p>
+            System security rests on the <strong>CIA Triad</strong>: <strong>Confidentiality</strong> (encrypting stored credit cards so only authorized users read them), <strong>Integrity</strong> (digital signatures verifying contracts remain unaltered), and <strong>Availability</strong> (redundant servers keeping services online during failures). The <strong>2013 Target data breach</strong>—triggered via stolen third-party vendor credentials—compromised 40 million payment cards and 70 million personal records, costing $162M plus an $18.5M multi-state settlement, proving the need for vendor audits, training, and incident response plans.
+          </p>
+          <div class="figure-card">
+            <span class="label">Inclusive Design · Four Principles &amp; Solutions</span>
+            <p style="margin-bottom: var(--space-xs);"><strong>Perceivability:</strong> Alt text for product images; closed captions and transcripts on video.</p>
+            <p style="margin-bottom: var(--space-xs);"><strong>Operability:</strong> Full keyboard navigation and hands-free voice commands.</p>
+            <p style="margin-bottom: var(--space-xs);"><strong>Understandability:</strong> Plain-language portals (e.g., FBR tax filing guides) and real-time form validation.</p>
+            <p style="margin-bottom: var(--space-xs);"><strong>Robustness:</strong> Cross-browser compatibility (Chrome, Firefox, Safari, Edge) and multi-input support.</p>
+            <p style="margin-top: var(--space-xs); font-size: 0.9rem; color: var(--on-surface-variant);">
+              <strong>Assistive Tech:</strong> Visual (JAWS/NVDA screen readers, high contrast, zoom) · Hearing (captions, TED transcripts, PTV News sign-language insets) · Motor (Dragon voice dictation, eye-tracking, on-screen keyboards).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 1: USABILITY VS SECURITY TRADE-OFF ANALYZER -->
+      <div class="interactive-box">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Interactive Analyzer: Usability vs. Security Trade-offs &amp; Controls</h3>
+            <p style="margin: var(--space-2xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+              Select a security mechanism and a design priority to inspect the exact friction and recommended mitigation.
+            </p>
+          </div>
+          <span class="tag tag-blue">SLO CS-12-A-03</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label">Security Mechanism</span>
+            <div class="pill-group" id="u1-mech-group">
+              <button type="button" class="choice-btn active" onclick="selectU1Mech('mfa', this)">Multi-Factor Auth (MFA)</button>
+              <button type="button" class="choice-btn" onclick="selectU1Mech('access', this)">Access Controls</button>
+              <button type="button" class="choice-btn" onclick="selectU1Mech('encrypt', this)">Data Encryption</button>
+              <button type="button" class="choice-btn" onclick="selectU1Mech('updates', this)">Updates &amp; Patches</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Cybersecurity Factor Priority</span>
+            <div class="pill-group" id="u1-factor-group">
+              <button type="button" class="choice-btn active" onclick="selectU1Factor('efficiency', this)">Efficiency</button>
+              <button type="button" class="choice-btn" onclick="selectU1Factor('cost', this)">Cost</button>
+              <button type="button" class="choice-btn" onclick="selectU1Factor('privacy', this)">Privacy</button>
+              <button type="button" class="choice-btn" onclick="selectU1Factor('ethics', this)">Ethics</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-grid-equal">
+          <div class="figure-card" id="u1-mech-output"></div>
+          <div class="figure-card" id="u1-factor-output"></div>
+        </div>
+      </div>
+
+      <details class="note-drawer">
+        <summary>HCI Elements, Improvement Methods &amp; Societal Implications (1.2)</summary>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <div>
+            <strong>Four HCI Elements</strong>
+            <ul>
+              <li><strong>Users:</strong> Diverse skills, ages, cultures, abilities.</li>
+              <li><strong>Tasks:</strong> Specific goals (e.g., filtering, cart checkout).</li>
+              <li><strong>Interface:</strong> GUIs, voice, gestures, customizable timelines.</li>
+              <li><strong>Environment:</strong> Lighting, noise, crowded public kiosks.</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Improving HCI</strong>
+            <ul>
+              <li><strong>User-Centered Design (UCD):</strong> Iterative testing with end users.</li>
+              <li><strong>Simplification &amp; Speed:</strong> Minimalist layouts, image optimization.</li>
+              <li><strong>Error Recovery:</strong> Clear plain-language guidance instead of cryptic codes like “Error 150: Invalid input”.</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Broader Implications</strong>
+            <ul>
+              <li><strong>Ethical:</strong> Informed consent and data privacy on social platforms.</li>
+              <li><strong>Social:</strong> Global messaging vs face-to-face isolation &amp; anxiety.</li>
+              <li><strong>Economic:</strong> Tech job growth (Amazon) vs robotics automation displacement.</li>
+              <li><strong>Environmental:</strong> Renewable data centers &amp; device take-back recycling.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 2: COMPUTATIONAL THINKING & ALGORITHMS -->
+    <!-- ===================================================================== -->
+    <section id="unit-2" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 02</span>
+          <span class="dossier-meta">Domain B: Computational Thinking &amp; Algorithms · 20 Recommended Periods · 22 Model Marks (16%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-2" onclick="toggleUnitReviewed(2)">
+          Mark Unit 02 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>Data Structures and Algorithmic Complexity Govern How Solutions Scale</h2>
+          <p class="standfirst">
+            Computational thinking breaks complex problems into four pillars—Decomposition, Pattern Recognition, Abstraction, and Algorithm Design—paired with the right memory structure and Big O efficiency.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Apply complex algorithms on data structures including <strong>arrays, linked lists, stacks, queues, graphs, trees, and binary search</strong>.</li>
+          <li>Evaluate computational solutions for <strong>correctness</strong> (edge cases), <strong>clarity</strong> (readable logic), and <strong>efficiency</strong> (time &amp; space Big O complexity).</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Structure</th>
+              <th>Memory &amp; Organization</th>
+              <th>Core Operations &amp; Rules</th>
+              <th>Primary Use Cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1D / 2D Arrays</strong></td>
+              <td>Contiguous memory, fixed size, single type; indexed <code class="tag-blue">arr[i]</code> or <code class="tag-blue">mat[r][c]</code></td>
+              <td>Fast random access by index; costly resizing</td>
+              <td>Tables, matrices, fixed-size numeric lists</td>
+            </tr>
+            <tr>
+              <td><strong>Linked Lists</strong></td>
+              <td>Non-contiguous nodes connected via pointers; dynamic size</td>
+              <td>Singly (<code class="tag">data + next</code>), Doubly (<code class="tag">prev + data + next</code>), Circular (tail links to head)</td>
+              <td>Dynamic insertion/deletion, undo-redo navigation</td>
+            </tr>
+            <tr>
+              <td><strong>Stacks</strong></td>
+              <td>Linear structure operating at one end (Top)</td>
+              <td><strong>LIFO</strong>: Push, Pop, Top, IsEmpty, IsFull</td>
+              <td>Undo/redo history, recursion stack, Depth-First Search</td>
+            </tr>
+            <tr>
+              <td><strong>Queues</strong></td>
+              <td>Linear structure operating at two ends (Front &amp; Rear)</td>
+              <td><strong>FIFO</strong>: Enqueue (rear), Dequeue (front), Front, IsEmpty, IsFull</td>
+              <td>CPU scheduling, print buffers, Breadth-First Search</td>
+            </tr>
+            <tr>
+              <td><strong>Graphs</strong></td>
+              <td>Non-linear vertices (nodes) connected by edges (links)</td>
+              <td>Add/Remove Vertex or Edge, Traversal; Connected vs Directed</td>
+              <td>Road maps, social networks, Dijkstra’s shortest path</td>
+            </tr>
+            <tr>
+              <td><strong>Trees</strong></td>
+              <td>Hierarchical parent-child nodes from a single Root; Leaves have no children</td>
+              <td>Insertion, Deletion, Search, In-Order, Pre-Order, Post-Order traversal</td>
+              <td>OS directory trees, HTML DOM tags, Binary Search Trees</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE MODULE 2A: TREE TRAVERSAL & STACK/QUEUE LAB -->
+      <div class="split-grid">
+        <div class="interactive-box">
+          <div class="interactive-header">
+            <h3 class="interactive-title">Textbook Binary Tree Traversal Stepper</h3>
+            <span class="tag tag-blue">Nodes 1–6</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+            Select a traversal order from Unit 2.1.6 and step forward to see the exact visit order on the textbook tree.
+          </p>
+          <div class="pill-group">
+            <button type="button" class="choice-btn active" onclick="setTreeMode('inorder', this)">In-Order (L·Root·R)</button>
+            <button type="button" class="choice-btn" onclick="setTreeMode('preorder', this)">Pre-Order (Root·L·R)</button>
+            <button type="button" class="choice-btn" onclick="setTreeMode('postorder', this)">Post-Order (L·R·Root)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 320 210" width="320" height="210" role="img" aria-label="Binary tree with root 1, left child 2, right child 3, grandchildren 4, 5, and 6">
+              <!-- Edges -->
+              <line x1="160" y1="32" x2="90" y2="96" stroke="var(--outline-variant)" stroke-width="2.5"></line>
+              <line x1="160" y1="32" x2="230" y2="96" stroke="var(--outline-variant)" stroke-width="2.5"></line>
+              <line x1="90" y1="96" x2="50" y2="168" stroke="var(--outline-variant)" stroke-width="2.5"></line>
+              <line x1="90" y1="96" x2="130" y2="168" stroke="var(--outline-variant)" stroke-width="2.5"></line>
+              <line x1="230" y1="96" x2="270" y2="168" stroke="var(--outline-variant)" stroke-width="2.5"></line>
+
+              <!-- Nodes -->
+              <g id="tree-node-1">
+                <circle class="tree-node-circle" cx="160" cy="32" r="20"></circle>
+                <text class="tree-node-text" x="160" y="32">1</text>
+              </g>
+              <g id="tree-node-2">
+                <circle class="tree-node-circle" cx="90" cy="96" r="20"></circle>
+                <text class="tree-node-text" x="90" y="96">2</text>
+              </g>
+              <g id="tree-node-3">
+                <circle class="tree-node-circle" cx="230" cy="96" r="20"></circle>
+                <text class="tree-node-text" x="230" y="96">3</text>
+              </g>
+              <g id="tree-node-4">
+                <circle class="tree-node-circle" cx="50" cy="168" r="20"></circle>
+                <text class="tree-node-text" x="50" y="168">4</text>
+              </g>
+              <g id="tree-node-5">
+                <circle class="tree-node-circle" cx="130" cy="168" r="20"></circle>
+                <text class="tree-node-text" x="130" y="168">5</text>
+              </g>
+              <g id="tree-node-6">
+                <circle class="tree-node-circle" cx="270" cy="168" r="20"></circle>
+                <text class="tree-node-text" x="270" y="168">6</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" onclick="stepTreeTraversal()">Next Node</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showAllTreeTraversal()">Show Full Sequence</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetTreeTraversal()">Reset</button>
+          </div>
+          <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+            <span class="label" id="tree-mode-label">In-Order Sequence (BST Ascending Order)</span>
+            <div style="font-family: var(--font-label); font-weight: 600; font-size: 1.05rem;" id="tree-seq-output">Press “Next Node” to trace</div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MODULE 2B: STACK (LIFO) vs QUEUE (FIFO) -->
+        <div class="interactive-box">
+          <div class="interactive-header">
+            <h3 class="interactive-title">Stack (LIFO) vs. Queue (FIFO) Sandbox</h3>
+            <span class="tag">Max 6 Items</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+            Test how <strong>Push/Pop</strong> operates only at the Top while <strong>Enqueue/Dequeue</strong> separates Rear insertion from Front removal.
+          </p>
+
+          <div>
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Stack (Left = Bottom · Right = Top)</div>
+            <div class="ds-track" id="stack-track"></div>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-sm" onclick="stackPush()">Push</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="stackPop()">Pop</button>
+              <span class="dossier-meta" id="stack-status">Top: C</span>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Queue (Left = Front/Head · Right = Rear/Tail)</div>
+            <div class="ds-track" id="queue-track"></div>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-sm" onclick="queueEnqueue()">Enqueue</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="queueDequeue()">Dequeue</button>
+              <span class="dossier-meta" id="queue-status">Front: 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 2C: BIG O COMPLEXITY & SEARCH COMPARISON -->
+      <div class="interactive-box">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Algorithm Efficiency &amp; Big O Growth Comparator</h3>
+            <p style="margin: var(--space-2xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+              Adjust list size <em>n</em> to compare worst-case operations between Linear Search <code>O(n)</code> and Binary Search <code>O(log₂ n)</code>.
+            </p>
+          </div>
+          <span class="tag tag-green">Time &amp; Space Complexity</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="u2-n-slider" class="field-label">Input Size n (Elements): <span id="u2-n-display">1000</span></label>
+            <input type="range" id="u2-n-slider" min="16" max="10000" step="16" value="1000" oninput="updateBigOFromSlider(this.value)">
+          </div>
+          <div class="field-group" style="flex: 0 1 160px;">
+            <label for="u2-n-num" class="field-label">Exact Value</label>
+            <input type="number" id="u2-n-num" min="16" max="10000" value="1000" oninput="updateBigOFromNum(this.value)">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="figure-card">
+            <span class="label">Binary Search · O(log n)</span>
+            <span class="value" id="u2-binary-steps">10 steps</span>
+            <span class="caption">Halves sorted space each check · Space: O(log n) recursive stack</span>
+          </div>
+          <div class="figure-card">
+            <span class="label">Linear Search · O(n)</span>
+            <span class="value" id="u2-linear-steps">1000 steps</span>
+            <span class="caption">Examines every element sequentially · Space: O(1) constant</span>
+          </div>
+          <div class="figure-card">
+            <span class="label">Quadratic Loop · O(n²)</span>
+            <span class="value" id="u2-quad-steps">1,000,000 ops</span>
+            <span class="caption">Nested comparison loops (e.g., Bubble Sort worst case)</span>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="bigoChart" aria-label="Big O complexity comparison chart"></canvas>
+        </div>
+      </div>
+
+      <details class="note-drawer">
+        <summary>Textbook Case Studies: Euclidean GCD &amp; Vowel Counter Evaluation (2.2.4)</summary>
+        <div class="split-grid-equal" style="margin-top: var(--space-sm);">
+          <div class="code-block"># Case Study 1: Euclidean GCD
+# Time: O(log min(a, b)) | Space: O(1)
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a</div>
+          <div class="code-block"># Case Study 2: Count Vowels in String
+# Time: O(n) | Space: O(1)
+def count_vowels(text):
+    count = 0
+    for ch in text.lower():
+        if ch in ('a', 'e', 'i', 'o', 'u'):
+            count += 1
+    return count</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 3: PROGRAMMING FUNDAMENTALS -->
+    <!-- ===================================================================== -->
+    <section id="unit-3" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 03</span>
+          <span class="dossier-meta">Domain C: Programming Fundamentals · 40 Recommended Periods · 12 Model Marks (9%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-3" onclick="toggleUnitReviewed(3)">
+          Mark Unit 03 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>Paradigms, Python Constructs, and Third-Normal-Form Databases</h2>
+          <p class="standfirst">
+            Selecting between functional and object-oriented structure, leveraging Python’s built-in collections and Disk I/O, and eliminating redundancy through database normalization.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Evaluate <strong>Functional Programming</strong> vs. <strong>Object-Oriented Programming (OOP)</strong> paradigms and write Python classes with encapsulated state.</li>
+          <li>Apply <strong>Lists, Tuples, Sets, Dictionaries, Nested Lists, File Handling, Tkinter GUIs, and SQLite Databases</strong> up to 3NF.</li>
+          <li>Diagnose <strong>Syntax, Runtime, and Logical errors</strong> using unit tests, breakpoints, and watchpoints.</li>
+        </ul>
+      </div>
+
+      <div class="split-grid-equal">
+        <div class="figure-card">
+          <span class="label">Paradigm Comparison</span>
+          <h3 style="margin-top: var(--space-xs);">Functional vs. Object-Oriented Programming</h3>
+          <p style="margin-top: var(--space-xs);">
+            <strong>Functional Programming</strong> divides solutions into pure, reusable functions focusing on <em>what</em> to compute (immutable data, easy to test and parallelize, harder for beginners or large state).
+          </p>
+          <p>
+            <strong>Object-Oriented Programming (OOP)</strong> models real-world entities using <em>Classes</em> (blueprints) and <em>Objects</em> (instances), anchored by four pillars: <strong>Encapsulation</strong> (hiding balance inside <code>deposit()</code>/<code>withdraw()</code>), <strong>Abstraction</strong> (exposing <code>start()</code> while hiding engine mechanics), <strong>Inheritance</strong> (<code>Car</code> inheriting from <code>Vehicle</code>), and <strong>Polymorphism</strong> (a shared <code>draw()</code> method behaving uniquely per <code>Shape</code>).
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="label">Python Collections · Benchmark Insight</span>
+          <h3 style="margin-top: var(--space-xs);">Choosing the Right Built-In Structure</h3>
+          <ul style="margin-top: var(--space-xs); padding-left: var(--space-md);">
+            <li><strong>List <code>[85, 92]</code>:</strong> Ordered, mutable, supports <code>insert()</code>, <code>append()</code>, <code>remove()</code>, <code>pop()</code>.</li>
+            <li><strong>Tuple <code>(85, 92)</code>:</strong> Ordered, <em>immutable</em> (e.g., weekdays, coordinates); supports <code>count()</code> and <code>+</code>.</li>
+            <li><strong>Set <code>{85, 92}</code>:</strong> Unordered, automatically removes duplicates; fast membership via <code>in</code>.</li>
+            <li><strong>Dictionary <code>{'Amir': 90}</code>:</strong> Key-value pairs; keys must be immutable. In the textbook’s 100,000-entry benchmark, dictionary lookup took <strong>1.00 ms</strong> vs. <strong>3.00 ms</strong> for list search.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split-grid-equal">
+        <div class="code-block"># Disk I/O with Context Manager &amp; Error Handling
+try:
+    with open("abc.txt", "w") as file:
+        file.write("The quick brown fox jumps over the lazy dog")
+    with open("abc.txt", "r") as file:
+        for char in file.read():
+            print(char, end="")
+except FileNotFoundError:
+    print("Error: The file does not exist.")
+except IOError:
+    print("Error: An issue occurred while reading.")</div>
+        <div class="code-block"># Matrix Transpose using Nested List (3x3)
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+trans = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+
+for row in range(len(matrix)):
+    for col in range(len(matrix)):
+        trans[col][row] = matrix[row][col]
+# Functions without return statement return None!</div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 3: DATABASE NORMALIZATION STEPPER (1NF -> 2NF -> 3NF) -->
+      <div class="interactive-box">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Database Normalization Stepper: Laptop Shop (0NF → 3NF)</h3>
+            <p style="margin: var(--space-2xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+              Walk through the textbook’s exact Laptop Shop normalization sequence to eliminate redundancy and transitive dependencies.
+            </p>
+          </div>
+          <span class="tag tag-blue">Primary · Foreign · Composite Keys</span>
+        </div>
+
+        <div class="pill-group" id="norm-steps">
+          <button type="button" class="choice-btn active" onclick="setNormStep(0, this)">Step 0: Single Unnormalized Table</button>
+          <button type="button" class="choice-btn" onclick="setNormStep(1, this)">Step 1: 1NF (Remove Repeating Groups)</button>
+          <button type="button" class="choice-btn" onclick="setNormStep(2, this)">Step 2: 2NF (Remove Partial Dependencies)</button>
+          <button type="button" class="choice-btn" onclick="setNormStep(3, this)">Step 3: 3NF (Remove Transitive Dependencies)</button>
+        </div>
+
+        <div id="norm-explanation" class="figure-card" style="background: var(--surface-container);"></div>
+        <div id="norm-tables-container" class="card-grid"></div>
+      </div>
+
+      <details class="note-drawer">
+        <summary>Tkinter GUI, SQLite Setup &amp; Python Error Types (3.2.8 – 3.3)</summary>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <div>
+            <strong>Tkinter GUI Essentials</strong>
+            <p>Uses widgets (<code>tk.Label</code>, <code>tk.Entry</code>, <code>tk.Button</code>), layout managers (<code>grid()</code>, <code>pack()</code>), event callbacks, and <code>root.mainloop()</code> to keep windows responsive.</p>
+          </div>
+          <div>
+            <strong>SQLite Commands</strong>
+            <p>Lightweight serverless single-file database. Launch via <code>sqlite3</code> in CMD, create database with <code>.open NBF.db</code>. Primary keys uniquely identify rows; Foreign keys link tables.</p>
+          </div>
+          <div>
+            <strong>Debugging &amp; Errors</strong>
+            <p><strong>Syntax Error:</strong> Caught before execution (e.g., missing colon). <strong>Logical Error:</strong> Runs but gives wrong output. Use IDE breakpoints, watchpoints, and <code>unittest</code> checks.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 4: DATA AND ANALYSIS -->
+    <!-- ===================================================================== -->
+    <section id="unit-4" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 04</span>
+          <span class="dossier-meta">Domain D: Data and Analysis · 22 Model Marks (16%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-4" onclick="toggleUnitReviewed(4)">
+          Mark Unit 04 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>From Raw Data Types to Machine Learning Evaluation and Hypothesis Testing</h2>
+          <p class="standfirst">
+            Understanding data schemas, distinguishing rule-based logic from adaptive machine learning, diagnosing model fit, and validating claims using statistical p-values.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Classify raw data types and compare <strong>Machine Learning vs. Rule-Based algorithms</strong>.</li>
+          <li>Analyze model performance metrics (<strong>Accuracy, Precision, Recall</strong>), feature engineering, and <strong>Overfitting vs. Underfitting</strong>.</li>
+          <li>Formulate <strong>Null and Alternative hypotheses</strong> and evaluate results using <strong>p-values</strong> and data visualizations (Line, Bar, Pie charts).</li>
+        </ul>
+      </div>
+
+      <div class="split-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Category</th>
+                <th>Description</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Numerical</strong></td><td>Quantitative measurable values</td><td>Age, Salary, Marks</td></tr>
+              <tr><td><strong>Categorical</strong></td><td>Discrete groups (Nominal &amp; Ordinal)</td><td>Gender, Rank</td></tr>
+              <tr><td><strong>Boolean</strong></td><td>Binary state values</td><td>True/False, Yes/No</td></tr>
+              <tr><td><strong>Text &amp; Time Series</strong></td><td>Character sequences; ordered timestamps</td><td>Reviews; Stock prices, Weather</td></tr>
+              <tr><td><strong>Image &amp; Audio</strong></td><td>Pixel matrices; acoustic waveforms</td><td>X-Rays; Speech, Music</td></tr>
+              <tr><td><strong>Structured / Semi / Unstructured</strong></td><td>Fixed table vs flexible tags vs raw media</td><td>SQL/CSV vs JSON/XML vs Emails/Video</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure-card">
+          <span class="label">Model Training &amp; Evaluation Metrics</span>
+          <ul style="margin-top: var(--space-xs); padding-left: var(--space-md);">
+            <li><strong>Train-Test Split:</strong> Training data fits the model; <strong>Test data</strong> evaluates unseen generalization performance.</li>
+            <li><strong>Feature Engineering:</strong> Transforming raw inputs to boost model performance.</li>
+            <li><strong>Reinforcement Learning:</strong> Differs from supervised learning by learning from <strong>reward signals</strong> rather than labeled examples.</li>
+            <li><strong>Assessment Metrics:</strong> <strong>Recall</strong> evaluates how well a model identifies actual positives; paired with <strong>Accuracy</strong> and <strong>Precision</strong>.</li>
+            <li><strong>Rule-Based vs ML:</strong> Rule-based fits fixed tax logic (explainable, small data); ML adapts to complex unstructured patterns (spam filters, image recognition).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 4: HYPOTHESIS TESTER & OVERFITTING SIMULATOR -->
+      <div class="split-grid-equal">
+        <div class="interactive-box">
+          <div class="interactive-header">
+            <h3 class="interactive-title">Hypothesis Testing &amp; p-Value Decision Lab</h3>
+            <span class="tag tag-blue">SLO D3</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+            Steps: (1) Research Question → (2) Null <code>H₀</code> &amp; Alternative <code>H₁</code> → (3) Test Statistic &amp; Confidence Interval → (4) Compare <code>p-value</code> to significance level <code>α</code>.
+          </p>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="u4-pvalue-slider" class="field-label">Observed p-value: <span id="u4-p-val">0.025</span></label>
+              <input type="range" id="u4-pvalue-slider" min="0.001" max="0.200" step="0.001" value="0.025" oninput="updateHypothesisLab()">
+            </div>
+            <div class="field-group" style="flex: 0 1 170px;">
+              <label for="u4-alpha-select" class="field-label">Significance Level (α)</label>
+              <select id="u4-alpha-select" onchange="updateHypothesisLab()">
+                <option value="0.01">α = 0.01 (Strict)</option>
+                <option value="0.05" selected>α = 0.05 (Standard)</option>
+                <option value="0.10">α = 0.10 (Exploratory)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="figure-card" id="u4-hyp-result"></div>
+        </div>
+
+        <div class="interactive-box">
+          <div class="interactive-header">
+            <h3 class="interactive-title">Model Fit Diagnostic: Overfitting vs. Underfitting</h3>
+            <span class="tag">Model Complexity</span>
+          </div>
+          <div class="pill-group">
+            <button type="button" class="choice-btn" onclick="setFitMode('underfit', this)">Underfitting (Too Simple)</button>
+            <button type="button" class="choice-btn active" onclick="setFitMode('balanced', this)">Balanced Generalization</button>
+            <button type="button" class="choice-btn" onclick="setFitMode('overfit', this)">Overfitting (Memorized)</button>
+          </div>
+          <div class="figure-card" id="u4-fit-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 5: APPLICATIONS OF COMPUTER SCIENCE -->
+    <!-- ===================================================================== -->
+    <section id="unit-5" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 05</span>
+          <span class="dossier-meta">Domain E: Applications of Computer Science · 16 Model Marks (12%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-5" onclick="toggleUnitReviewed(5)">
+          Mark Unit 05 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>IoT, Blockchain, Cloud Computing, Deep Learning, and Data Privacy in Pakistan</h2>
+          <p class="standfirst">
+            Connecting sensors, immutable ledgers, elastic cloud compute, and multi-layered neural networks to transform public and private sectors while safeguarding citizen privacy.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Design ideas for <strong>IoT, Blockchain, and Cloud Computing</strong> applications relevant to Pakistan’s government and private sectors.</li>
+          <li>Distinguish <strong>AI, Machine Learning, Neural Networks, and Deep Learning</strong> and cite real-world applications.</li>
+          <li>Evaluate <strong>data sharing and privacy conflicts</strong> and propose policies protecting stakeholder interests.</li>
+        </ul>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="label">5.1 – 5.3 Internet of Things (IoT)</span>
+          <h3 style="margin-top: var(--space-xs);">Connected Sensors &amp; Automation</h3>
+          <p style="margin-top: var(--space-xs);">
+            IoT links physical sensors and actuators over networks for automation, energy efficiency, and comfort in homes, offices, and industry. In Pakistan, IoT is in early planning and rollout for smart irrigation, urban metering, and industrial telemetry.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="label">5.4 – 5.6 Blockchain &amp; Cloud Computing</span>
+          <h3 style="margin-top: var(--space-xs);">Immutable Trust &amp; Elastic Scale</h3>
+          <p style="margin-top: var(--space-xs);">
+            <strong>Blockchain</strong> creates tamper-evident distributed ledgers ideal for Pakistan’s land registries, supply chains, and transparent public records. <strong>Cloud Computing</strong> delivers on-demand storage and compute without heavy local hardware investment.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="label">5.8 Data Sharing &amp; Privacy</span>
+          <h3 style="margin-top: var(--space-xs);">Balancing Utility &amp; Stakeholder Rights</h3>
+          <p style="margin-top: var(--space-xs);">
+            Organizations must weigh the analytical value of data sharing against sensitive exposure—enforcing anonymization, explicit consent, access policies, and regulatory governance to protect citizens and institutions.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 5: AI / ML / NN / DL CONCENTRIC HIERARCHY -->
+      <div class="interactive-box">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">AI ⊃ Machine Learning ⊃ Neural Networks ⊃ Deep Learning Explorer</h3>
+            <p style="margin: var(--space-2xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+              Click any concentric layer or button below to inspect how each technology specializes the umbrella above it.
+            </p>
+          </div>
+          <span class="tag tag-blue">Section 5.7.6</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg viewBox="0 0 340 280" width="340" height="280" role="img" aria-label="Nested concentric ellipses representing AI containing Machine Learning, Neural Networks, and Deep Learning">
+              <ellipse cx="170" cy="140" rx="158" ry="126" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2" style="cursor:pointer" onclick="selectAiLayer('ai')"></ellipse>
+              <text x="170" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)" style="pointer-events:none;">ARTIFICIAL INTELLIGENCE (AI)</text>
+
+              <ellipse cx="170" cy="152" rx="130" ry="98" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2" style="cursor:pointer" onclick="selectAiLayer('ml')"></ellipse>
+              <text x="170" y="76" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--secondary)" style="pointer-events:none;">MACHINE LEARNING (ML)</text>
+
+              <ellipse cx="170" cy="166" rx="98" ry="68" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2" style="cursor:pointer" onclick="selectAiLayer('nn')"></ellipse>
+              <text x="170" y="118" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--tertiary)" style="pointer-events:none;">NEURAL NETWORKS</text>
+
+              <ellipse cx="170" cy="182" rx="64" ry="40" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectAiLayer('dl')"></ellipse>
+              <text x="170" y="185" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-primary-container)" style="pointer-events:none;">DEEP LEARNING</text>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div class="pill-group">
+              <button type="button" class="choice-btn" id="ai-btn-ai" onclick="selectAiLayer('ai')">AI</button>
+              <button type="button" class="choice-btn" id="ai-btn-ml" onclick="selectAiLayer('ml')">Machine Learning</button>
+              <button type="button" class="choice-btn" id="ai-btn-nn" onclick="selectAiLayer('nn')">Neural Networks</button>
+              <button type="button" class="choice-btn active" id="ai-btn-dl" onclick="selectAiLayer('dl')">Deep Learning</button>
+            </div>
+            <div class="figure-card" id="u5-ai-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 6: IMPACTS OF COMPUTING -->
+    <!-- ===================================================================== -->
+    <section id="unit-6" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 06</span>
+          <span class="dossier-meta">Domain F: Impacts of Computing · 18 Model Marks (13%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-6" onclick="toggleUnitReviewed(6)">
+          Mark Unit 06 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>Defending Digital Collaboration Through Encryption, 2FA, and Equity</h2>
+          <p class="standfirst">
+            Online collaboration exposes teams and citizens to phishing, interception, and identity theft—requiring layered defenses alongside equitable information access.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Identify risks of sharing private information, prevent identity theft, and recognize <strong>cyber-attacks</strong> (Malware, Phishing, MitM, DoS, Insider Threats).</li>
+          <li>Apply security mitigations including <strong>2FA, biometric verification, end-to-end encryption</strong>, and safe data transmission protocols.</li>
+          <li>Develop strategies for <strong>equal information accessibility</strong> and effective online collaborative tools.</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE MODULE 6: THREAT-TO-CONTROL SCENARIO MATRIX -->
+      <div class="interactive-box">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Cybersecurity &amp; Collaboration Defense Selector</h3>
+            <p style="margin: var(--space-2xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+              Select a real-world computing scenario from Unit 6 &amp; the Model Question Bank to inspect the optimal defense.
+            </p>
+          </div>
+          <span class="tag tag-green">Sections 6.1 – 6.13</span>
+        </div>
+
+        <div class="pill-group">
+          <button type="button" class="choice-btn active" onclick="selectU6Scenario('school', this)">School Student Records</button>
+          <button type="button" class="choice-btn" onclick="selectU6Scenario('phishing', this)">Phishing Prevention</button>
+          <button type="button" class="choice-btn" onclick="selectU6Scenario('messaging', this)">Secure Messaging App</button>
+          <button type="button" class="choice-btn" onclick="selectU6Scenario('accounts', this)">Sensitive Accounts</button>
+          <button type="button" class="choice-btn" onclick="selectU6Scenario('remote', this)">Remote Area Access</button>
+          <button type="button" class="choice-btn" onclick="selectU6Scenario('team', this)">Software Design Team</button>
+        </div>
+
+        <div class="figure-card" id="u6-scenario-output"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Threat Vector</th>
+              <th>Mechanism</th>
+              <th>Primary Countermeasure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phishing</strong></td>
+              <td>Deceptive emails/links impersonating banks or institutions to steal logins</td>
+              <td>Employee awareness training first, plus 2FA</td>
+            </tr>
+            <tr>
+              <td><strong>Man-in-the-Middle (MitM)</strong></td>
+              <td>Intercepting or altering communications in transit</td>
+              <td>End-to-end encryption &amp; secure transmission protocols (TLS/HTTPS)</td>
+            </tr>
+            <tr>
+              <td><strong>Malware &amp; Ransomware</strong></td>
+              <td>Malicious software damaging or locking system files</td>
+              <td>Automatic backup &amp; recovery systems, updated security software</td>
+            </tr>
+            <tr>
+              <td><strong>Denial of Service (DoS)</strong></td>
+              <td>Flooding a server to degrade availability</td>
+              <td>Cloud firewalls, rate limiting, server redundancy</td>
+            </tr>
+            <tr>
+              <td><strong>Insider Threats</strong></td>
+              <td>Misuse of credentials from within an organization</td>
+              <td>Role-based access controls, audits, zero-trust verification</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 7: DIGITAL LITERACY -->
+    <!-- ===================================================================== -->
+    <section id="unit-7" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 07</span>
+          <span class="dossier-meta">Domain G: Digital Literacy · 16 Model Marks (12%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-7" onclick="toggleUnitReviewed(7)">
+          Mark Unit 07 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>Advanced Research Techniques and Purpose-Built Digital Artifacts</h2>
+          <p class="standfirst">
+            Strengthening analytical research skills by pairing targeted information retrieval with digital artifacts tailored to data type and audience.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Perform <strong>advanced searches</strong> using Boolean operators, domain constraints, and source evaluation to locate credible evidence.</li>
+          <li>Design a <strong>digital artifact</strong> that answers a specific research question and communicates conclusions clearly.</li>
+        </ul>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h3>7.1 Selecting Digital Tools by Research Context</h3>
+          <p>
+            A digital artifact is never chosen arbitrarily—its format must follow three criteria: <strong>Nature of Research</strong> (exploratory essay, empirical dataset, or comparative benchmark), <strong>Type of Data</strong> (quantitative time series, geographic coordinates, or qualitative interviews), and <strong>Target Audience</strong> (technical peers, policymakers, or students).
+          </p>
+          <ul>
+            <li><strong>Step 1:</strong> Define a focused, answerable research question.</li>
+            <li><strong>Step 2:</strong> Conduct advanced searches and verify source credibility.</li>
+            <li><strong>Step 3:</strong> Analyze and synthesize gathered evidence cleanly.</li>
+            <li><strong>Step 4:</strong> Build the artifact using the matched digital medium.</li>
+            <li><strong>Step 5:</strong> Conclude with clear insights and practical implications.</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <div class="interactive-header">
+            <h3 class="interactive-title">Digital Artifact Format Advisor</h3>
+            <span class="tag tag-blue">Section 7.1.4</span>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="u7-data-select" class="field-label">Primary Data Type</label>
+              <select id="u7-data-select" onchange="updateArtifactAdvisor()">
+                <option value="quant">Quantitative / Statistical Metrics</option>
+                <option value="qual">Qualitative Interviews / Case Studies</option>
+                <option value="proc">Step-by-Step Technical Process</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="u7-aud-select" class="field-label">Target Audience</label>
+              <select id="u7-aud-select" onchange="updateArtifactAdvisor()">
+                <option value="students">Fellow Students &amp; Teachers</option>
+                <option value="exec">Decision Makers / Community</option>
+                <option value="tech">Technical / Research Peers</option>
+              </select>
+            </div>
+          </div>
+          <div class="figure-card" id="u7-advisor-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 8: ENTREPRENEURSHIP IN DIGITAL AGE -->
+    <!-- ===================================================================== -->
+    <section id="unit-8" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unit 08</span>
+          <span class="dossier-meta">Domain H: Entrepreneurship in Digital Age · 6 Model Marks (4%)</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="review-btn-8" onclick="toggleUnitReviewed(8)">
+          Mark Unit 08 Reviewed
+        </button>
+      </div>
+
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2>Validating Ideas Early Through Minimum Viable Products and Iteration</h2>
+          <p class="standfirst">
+            Entrepreneurs minimize financial risk by shipping a focused MVP to a targeted audience, gathering real behavioral feedback, and iterating before scaling.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-outcomes">
+        <div class="chapter-outcomes-title">Student Learning Outcomes (SLOs)</div>
+        <ul>
+          <li>Build and launch a <strong>Minimum Viable Product (MVP)</strong> using soft launches and targeted early adopters.</li>
+          <li>Apply <strong>feedback-driven iterative development</strong>, analytics (Hotjar, user interviews), and scalability checks.</li>
+        </ul>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="label">M · Minimum</span>
+          <span class="value" style="font-size: 1.5rem;">Core Foundation</span>
+          <span class="caption">The most rudimentary, bare-bones version solving the primary user problem without extra bloat.</span>
+        </div>
+        <div class="figure-card">
+          <span class="label">V · Viable</span>
+          <span class="value" style="font-size: 1.5rem;">Early Adopter Value</span>
+          <span class="caption">Sufficiently functional and reliable for a targeted group closely matching the product’s core value.</span>
+        </div>
+        <div class="figure-card">
+          <span class="label">P · Product</span>
+          <span class="value" style="font-size: 1.5rem;">Tangible Artifact</span>
+          <span class="caption">Something real users can touch, test, and react to—from wireframes to high-fidelity interactive prototypes.</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 8: ITERATIVE DEVELOPMENT CYCLE & TRIAGE -->
+      <div class="interactive-box">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Iterative MVP Cycle &amp; Refinement Prioritizer</h3>
+            <p style="margin: var(--space-2xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+              Explore each phase of the cyclical MVP loop (Unit 8.2) and see how startups prioritize fixes after user testing.
+            </p>
+          </div>
+          <span class="tag">Cyclical Process</span>
+        </div>
+
+        <div class="pill-group">
+          <button type="button" class="choice-btn active" onclick="selectMvpPhase(0, this)">1. Initial Planning</button>
+          <button type="button" class="choice-btn" onclick="selectMvpPhase(1, this)">2. Analysis &amp; Design</button>
+          <button type="button" class="choice-btn" onclick="selectMvpPhase(2, this)">3. Implementation</button>
+          <button type="button" class="choice-btn" onclick="selectMvpPhase(3, this)">4. Testing &amp; Soft Launch</button>
+          <button type="button" class="choice-btn" onclick="selectMvpPhase(4, this)">5. Scaling &amp; Localization</button>
+        </div>
+
+        <div class="split-grid-equal">
+          <div class="figure-card" id="u8-phase-output"></div>
+          <div class="figure-card">
+            <span class="label">Prototype Triage Rules (Model Bank)</span>
+            <ul style="margin-top: var(--space-xs); padding-left: var(--space-md);">
+              <li><strong>Fix First:</strong> Navigation errors causing task failure or high login failure rates (quantitative metrics).</li>
+              <li><strong>Defer Early:</strong> Minor color mismatches, font preferences, or unnecessary extra features that bloat the MVP.</li>
+              <li><strong>Best Feedback Source:</strong> Direct target users (e.g., teachers &amp; students for a school app) + Hotjar behavior tracking.</li>
+              <li><strong>Re-test Always:</strong> Validate that fixes truly resolved issues before scaling capacity.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- EXAM BLUEPRINT SECTION -->
+    <!-- ===================================================================== -->
+    <section id="exam-blueprint" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Assessment Framework</span>
+          <span class="dossier-meta">HSSC-II Model Paper Marks &amp; Cognitive Distribution</span>
+        </div>
+      </div>
+
+      <h2>Model Paper Marks Weighting Across All 8 Units</h2>
+      <p class="standfirst">
+        Understanding where marks concentrate helps prioritize revision: Units 1, 2, and 4 carry half of all blueprint marks, while Understanding (U) questions make up just over 50% of the paper.
+      </p>
+
+      <div class="interactive-box">
+        <div class="chart-box" style="min-height: 340px;">
+          <canvas id="blueprintChart" aria-label="Bar chart of model paper marks by unit and cognitive level"></canvas>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Unit / Content Domain</th>
+              <th class="num">Total Marks</th>
+              <th class="num">Weight (%)</th>
+              <th>Primary Assessment Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Unit 01 · Computer Systems (Domain A)</strong></td><td class="num">25</td><td class="num">18%</td><td>Usability, CIA Triad, Accessibility, HCI, Security Trade-offs</td></tr>
+            <tr><td><strong>Unit 02 · Computational Thinking &amp; Algorithms (Domain B)</strong></td><td class="num">22</td><td class="num">16%</td><td>Trees, Traversals, Stacks/Queues, Binary Search, Big O</td></tr>
+            <tr><td><strong>Unit 03 · Programming Fundamentals (Domain C)</strong></td><td class="num">12</td><td class="num">9%</td><td>OOP vs Functional, Python Collections, Disk I/O, 3NF DBs</td></tr>
+            <tr><td><strong>Unit 04 · Data and Analysis (Domain D)</strong></td><td class="num">22</td><td class="num">16%</td><td>ML Metrics, Overfitting, Visualization, Hypothesis Testing</td></tr>
+            <tr><td><strong>Unit 05 · Applications of CS (Domain E)</strong></td><td class="num">16</td><td class="num">12%</td><td>IoT, Blockchain, Cloud in Pakistan, Deep Learning, Privacy</td></tr>
+            <tr><td><strong>Unit 06 · Impacts of Computing (Domain F)</strong></td><td class="num">18</td><td class="num">13%</td><td>Phishing Defense, 2FA, Biometrics, Encryption, Equity</td></tr>
+            <tr><td><strong>Unit 07 · Digital Literacy (Domain G)</strong></td><td class="num">16</td><td class="num">12%</td><td>Advanced Search, Digital Research Artifacts</td></tr>
+            <tr><td><strong>Unit 08 · Entrepreneurship in Digital Age (Domain H)</strong></td><td class="num">6</td><td class="num">4%</td><td>MVP Launch, Soft Launch, Iterative Development</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER-WISE MCQ PRACTICE BANK -->
+    <!-- ===================================================================== -->
+    <section id="practice-bank" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Practice Bank</span>
+          <span class="dossier-meta">Textbook &amp; Model Question Bank · Immediate Feedback</span>
+        </div>
+        <span class="dossier-meta" id="quiz-summary-badge">0 / 16 Answered</span>
+      </div>
+
+      <h2>Chapter-Wise Self-Check Quiz (All 8 Units)</h2>
+      <p class="standfirst">
+        Test your recall, understanding, and application across every unit using questions sourced directly from the textbook exercises and curriculum question bank.
+      </p>
+
+      <div class="field-row">
+        <div class="field-group" style="max-width: 340px;">
+          <label for="quiz-unit-filter" class="field-label">Filter Questions by Chapter</label>
+          <select id="quiz-unit-filter" onchange="renderQuizList()">
+            <option value="all">All 8 Units (16 Questions)</option>
+            <option value="1">Unit 01 · Computer Systems</option>
+            <option value="2">Unit 02 · Computational Thinking &amp; Algorithms</option>
+            <option value="3">Unit 03 · Programming Fundamentals</option>
+            <option value="4">Unit 04 · Data and Analysis</option>
+            <option value="5">Unit 05 · Applications of Computer Science</option>
+            <option value="6">Unit 06 · Impacts of Computing</option>
+            <option value="7">Unit 07 · Digital Literacy</option>
+            <option value="8">Unit 08 · Entrepreneurship in Digital Age</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+    </section>
+
+    <footer class="compendium-footer">
+      <div><strong>Computer Science Grade 12: Complete Chapter-Wise Compendium</strong> · Prepared by AMK</div>
+      <div>Content grounded in the National Book Foundation Textbook of Computer Science Grade 12 (National Curriculum of Pakistan 2022–23), Assessment Framework, and Curriculum MCQ Bank.</div>
+      <div class="foot-social"><a class="wa" href="https://whatsapp.com/channel/0029VbCam5KIt5s4rZHrgM3P" target="_blank" rel="noopener">WhatsApp channel</a><a class="yt" href="https://www.youtube.com/@amk_fbise" target="_blank" rel="noopener">YouTube: @amk_fbise</a></div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* keep study progress in this browser */
+    if (!window.notebookAppApi) window.notebookAppApi = {
+      getAppState: async function () { return JSON.parse(localStorage.getItem('amk-cs12') || 'null'); },
+      setAppState: async function (s) { try { localStorage.setItem('amk-cs12', JSON.stringify(s)); } catch (e) {} }
+    };
+  </script>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (notebookAppApi with safe fallback)
+    // =========================================================================
+    var appState = {
+      reviewedUnits: [],
+      quizAnswers: {}
+    };
+
+    var UNIT_META = [
+      { id: 1, title: `Computer Systems`, marks: 25 },
+      { id: 2, title: `Computational Thinking & Algorithms`, marks: 22 },
+      { id: 3, title: `Programming Fundamentals`, marks: 12 },
+      { id: 4, title: `Data and Analysis`, marks: 22 },
+      { id: 5, title: `Applications of Computer Science`, marks: 16 },
+      { id: 6, title: `Impacts of Computing`, marks: 18 },
+      { id: 7, title: `Digital Literacy`, marks: 16 },
+      { id: 8, title: `Entrepreneurship in Digital Age`, marks: 6 }
+    ];
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // =========================================================================
+    // UNIT 1: USABILITY VS SECURITY ANALYZER
+    // =========================================================================
+    var u1Mechs = {
+      mfa: {
+        title: `Authentication Complexity (MFA)`,
+        securityGain: `Adds extra verification steps (password + SMS/authenticator code), making unauthorized login far harder.`,
+        usabilityCost: `Requires switching devices and entering extra codes, slowing sign-in and risking user frustration.`,
+        example: `Online banking login requiring both password and one-time phone verification code.`
+      },
+      access: {
+        title: `Access Controls & Least Privilege`,
+        securityGain: `Restricts permissions so only authorized personnel view or modify sensitive records.`,
+        usabilityCost: `Hinders workflow when employees repeatedly encounter permission barriers and wait for IT approval.`,
+        example: `Hospital EHR restricting patient records solely to authorized doctors.`
+      },
+      encrypt: {
+        title: `Data Encryption`,
+        securityGain: `Converts sensitive files into ciphertext unusable without the decryption key even if intercepted.`,
+        usabilityCost: `Can slow down data access and processing; key management is complex during urgent tasks.`,
+        example: `Encrypting patient records protects confidentiality but adds access overhead in emergencies.`
+      },
+      updates: {
+        title: `Regular Updates & Patches`,
+        securityGain: `Closes known vulnerabilities and defends systems against emerging exploits.`,
+        usabilityCost: `Forces restarts, interrupts active work, and occasionally introduces compatibility issues.`,
+        example: `Workstation OS patches interrupting busy office hours with mandatory reboots.`
+      }
+    };
+
+    var u1Factors = {
+      efficiency: {
+        title: `Efficiency Priority`,
+        solutions: `Auto-save & real-time cloud backups (Google Docs) prevent data loss; Password Managers (LastPass, Bitwarden) autofill strong unique passwords without slowing login.`
+      },
+      cost: {
+        title: `Cost Priority`,
+        solutions: `Freemium antivirus tools (Avast free tier), Cloud-based security services (Cloudflare WAF avoiding hardware costs), and Open-source tools (OWASP) for web security.`
+      },
+      privacy: {
+        title: `Privacy Priority`,
+        solutions: `Private/Incognito browsing on shared library computers, data anonymization + encryption before medical research sharing, and Two-Factor Authentication (2FA).`
+      },
+      ethics: {
+        title: `Ethics Priority`,
+        solutions: `User-friendly privacy checkup wizards so non-technical users control their data, plus accessible security like voice-recognition banking login for users with motor disabilities.`
+      }
+    };
+
+    var currentU1Mech = 'mfa';
+    var currentU1Factor = 'efficiency';
+
+    function renderU1Analyzer() {
+      var m = u1Mechs[currentU1Mech];
+      var f = u1Factors[currentU1Factor];
+      var mEl = document.getElementById('u1-mech-output');
+      var fEl = document.getElementById('u1-factor-output');
+      if (mEl && m) {
+        mEl.innerHTML =
+          `<span class="label">Trade-Off Analysis</span>` +
+          `<h4 style="margin: var(--space-xs) 0;">${m.title}</h4>` +
+          `<p style="font-size: 0.92rem; margin-bottom: var(--space-xs);"><strong>Security Benefit:</strong> ${m.securityGain}</p>` +
+          `<p style="font-size: 0.92rem; margin-bottom: var(--space-xs);"><strong>Usability Cost:</strong> ${m.usabilityCost}</p>` +
+          `<p style="font-size: 0.88rem; color: var(--on-surface-variant);"><strong>Textbook Example:</strong> ${m.example}</p>`;
+      }
+      if (fEl && f) {
+        fEl.innerHTML =
+          `<span class="label">Recommended Cybersecurity Mitigation</span>` +
+          `<h4 style="margin: var(--space-xs) 0;">${f.title}</h4>` +
+          `<p style="font-size: 0.92rem;">${f.solutions}</p>`;
+      }
+    }
+
+    function selectU1Mech(key, btn) {
+      currentU1Mech = key;
+      var group = document.getElementById('u1-mech-group');
+      if (group) {
+        var btns = group.querySelectorAll('.choice-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      }
+      if (btn) btn.classList.add('active');
+      renderU1Analyzer();
+    }
+
+    function selectU1Factor(key, btn) {
+      currentU1Factor = key;
+      var group = document.getElementById('u1-factor-group');
+      if (group) {
+        var btns = group.querySelectorAll('.choice-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      }
+      if (btn) btn.classList.add('active');
+      renderU1Analyzer();
+    }
+
+    // =========================================================================
+    // UNIT 2: TREE TRAVERSAL, STACK/QUEUE, & BIG O CHART
+    // =========================================================================
+    var treeSequences = {
+      inorder: {
+        label: `In-Order Traversal (Left → Root → Right) · Used for BST ascending order`,
+        order: [4, 2, 5, 1, 3, 6]
+      },
+      preorder: {
+        label: `Pre-Order Traversal (Root → Left → Right) · Processes parent before children`,
+        order: [1, 2, 4, 5, 3, 6]
+      },
+      postorder: {
+        label: `Post-Order Traversal (Left → Right → Root) · Used when deleting/freeing children first`,
+        order: [4, 5, 2, 6, 3, 1]
+      }
+    };
+    var currentTreeMode = 'inorder';
+    var treeStepIdx = 0;
+
+    function renderTreeState() {
+      var info = treeSequences[currentTreeMode];
+      var labelEl = document.getElementById('tree-mode-label');
+      var seqEl = document.getElementById('tree-seq-output');
+      if (labelEl) labelEl.textContent = info.label;
+
+      for (var n = 1; n <= 6; n++) {
+        var g = document.getElementById('tree-node-' + n);
+        if (!g) continue;
+        var circle = g.querySelector('circle');
+        var text = g.querySelector('text');
+        if (circle) {
+          circle.classList.remove('visited', 'current');
+        }
+        if (text) {
+          text.classList.remove('visited-text');
+        }
+      }
+
+      var visitedList = info.order.slice(0, treeStepIdx);
+      for (var i = 0; i < visitedList.length; i++) {
+        var nodeId = visitedList[i];
+        var grp = document.getElementById('tree-node-' + nodeId);
+        if (!grp) continue;
+        var c = grp.querySelector('circle');
+        var t = grp.querySelector('text');
+        if (i === visitedList.length - 1) {
+          if (c) c.classList.add('current');
+        } else {
+          if (c) c.classList.add('visited');
+          if (t) t.classList.add('visited-text');
+        }
+      }
+
+      if (seqEl) {
+        seqEl.textContent = visitedList.length === 0
+          ? `Press "Next Node" to trace (${info.order.length} nodes)`
+          : visitedList.join(` → `);
+      }
+    }
+
+    function setTreeMode(mode, btn) {
+      currentTreeMode = mode;
+      treeStepIdx = 0;
+      if (btn && btn.parentElement) {
+        var siblings = btn.parentElement.querySelectorAll('.choice-btn');
+        for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove('active');
+        btn.classList.add('active');
+      }
+      renderTreeState();
+    }
+
+    function stepTreeTraversal() {
+      var maxLen = treeSequences[currentTreeMode].order.length;
+      if (treeStepIdx < maxLen) {
+        treeStepIdx++;
+      } else {
+        treeStepIdx = 1;
+      }
+      renderTreeState();
+    }
+
+    function showAllTreeTraversal() {
+      treeStepIdx = treeSequences[currentTreeMode].order.length;
+      renderTreeState();
+    }
+
+    function resetTreeTraversal() {
+      treeStepIdx = 0;
+      renderTreeState();
+    }
+
+    // Stack & Queue Sandbox
+    var stackItems = ['A', 'B', 'C'];
+    var stackAlphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    var stackNextIdx = 3;
+
+    var queueItems = [3, 4, 5, 6];
+    var queueNextNum = 7;
+
+    function renderStackQueue() {
+      var sTrack = document.getElementById('stack-track');
+      var sStat = document.getElementById('stack-status');
+      if (sTrack) {
+        if (stackItems.length === 0) {
+          sTrack.innerHTML = `<span class="dossier-meta">Stack is Empty (IsEmpty = True)</span>`;
+        } else {
+          sTrack.innerHTML = stackItems.map(function (item, idx) {
+            var cls = idx === stackItems.length - 1 ? 'ds-cell highlight' : 'ds-cell';
+            return `<span class="${cls}">${item}</span>`;
+          }).join('');
+        }
+      }
+      if (sStat) {
+        sStat.textContent = stackItems.length === 0
+          ? `Top: None · Empty`
+          : `Top: ${stackItems[stackItems.length - 1]} · Size: ${stackItems.length}/6`;
+      }
+
+      var qTrack = document.getElementById('queue-track');
+      var qStat = document.getElementById('queue-status');
+      if (qTrack) {
+        if (queueItems.length === 0) {
+          qTrack.innerHTML = `<span class="dossier-meta">Queue is Empty (IsEmpty = True)</span>`;
+        } else {
+          qTrack.innerHTML = queueItems.map(function (item, idx) {
+            var cls = idx === 0 ? 'ds-cell highlight' : 'ds-cell';
+            return `<span class="${cls}">${item}</span>`;
+          }).join('');
+        }
+      }
+      if (qStat) {
+        qStat.textContent = queueItems.length === 0
+          ? `Front: None · Empty`
+          : `Front: ${queueItems[0]} · Rear: ${queueItems[queueItems.length - 1]} · Size: ${queueItems.length}/6`;
+      }
+    }
+
+    function stackPush() {
+      if (stackItems.length >= 6) return;
+      stackItems.push(stackAlphabet[stackNextIdx % stackAlphabet.length]);
+      stackNextIdx++;
+      renderStackQueue();
+    }
+
+    function stackPop() {
+      if (stackItems.length === 0) return;
+      stackItems.pop();
+      renderStackQueue();
+    }
+
+    function queueEnqueue() {
+      if (queueItems.length >= 6) return;
+      queueItems.push(queueNextNum);
+      queueNextNum++;
+      renderStackQueue();
+    }
+
+    function queueDequeue() {
+      if (queueItems.length === 0) return;
+      queueItems.shift();
+      renderStackQueue();
+    }
+
+    // Big O Chart
+    var bigoChartInstance = null;
+
+    function updateBigOChart(nVal) {
+      var n = Math.max(16, Math.min(10000, parseInt(nVal, 10) || 1000));
+      var binSteps = Math.ceil(Math.log2(n));
+      var quadOps = n * n;
+
+      var nDisp = document.getElementById('u2-n-display');
+      var binEl = document.getElementById('u2-binary-steps');
+      var linEl = document.getElementById('u2-linear-steps');
+      var quadEl = document.getElementById('u2-quad-steps');
+      if (nDisp) nDisp.textContent = n.toLocaleString();
+      if (binEl) binEl.textContent = `${binSteps} steps`;
+      if (linEl) linEl.textContent = `${n.toLocaleString()} steps`;
+      if (quadEl) quadEl.textContent = `${quadOps.toLocaleString()} ops`;
+
+      var labels = [];
+      var linearPts = [];
+      var nlognPts = [];
+      var logPts = [];
+      var step = Math.max(1, Math.floor(n / 8));
+      for (var x = step; x <= n; x += step) {
+        labels.push(`n=${x}`);
+        logPts.push(Math.round(Math.log2(x) * 10) / 10);
+        linearPts.push(x);
+        nlognPts.push(Math.round(x * Math.log2(x)));
+      }
+      if (labels[labels.length - 1] !== `n=${n}`) {
+        labels.push(`n=${n}`);
+        logPts.push(Math.round(Math.log2(n) * 10) / 10);
+        linearPts.push(n);
+        nlognPts.push(Math.round(n * Math.log2(n)));
+      }
+
+      var ctx = document.getElementById('bigoChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      if (bigoChartInstance) {
+        bigoChartInstance.data.labels = labels;
+        bigoChartInstance.data.datasets[0].data = logPts;
+        bigoChartInstance.data.datasets[1].data = linearPts;
+        bigoChartInstance.data.datasets[2].data = nlognPts;
+        bigoChartInstance.update();
+        return;
+      }
+
+      bigoChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `O(log n) Binary Search`,
+              data: logPts,
+              borderColor: getCssToken('--data-3'),
+              backgroundColor: getCssToken('--data-3'),
+              borderWidth: 2.5,
+              tension: 0.2
+            },
+            {
+              label: `O(n) Linear Search`,
+              data: linearPts,
+              borderColor: getCssToken('--data-1'),
+              backgroundColor: getCssToken('--data-1'),
+              borderWidth: 2.5,
+              tension: 0.2
+            },
+            {
+              label: `O(n log n) Merge/Quick Sort`,
+              data: nlognPts,
+              borderColor: getCssToken('--data-2'),
+              backgroundColor: getCssToken('--data-2'),
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top' }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'Relative Operations Count' }
+            }
+          }
+        }
+      });
+    }
+
+    function updateBigOFromSlider(val) {
+      var num = document.getElementById('u2-n-num');
+      if (num) num.value = val;
+      updateBigOChart(val);
+    }
+
+    function updateBigOFromNum(val) {
+      var slider = document.getElementById('u2-n-slider');
+      if (slider) slider.value = Math.max(16, Math.min(10000, parseInt(val, 10) || 16));
+      updateBigOChart(val);
+    }
+
+    // =========================================================================
+    // UNIT 3: DATABASE NORMALIZATION STEPPER
+    // =========================================================================
+    var normData = [
+      {
+        summary: `<strong>Unnormalized Single Table (0NF):</strong> Customer details and Laptop details repeat for every order row, causing update anomalies and redundancy.`,
+        tables: [
+          {
+            name: `AllOrders (Unnormalized)`,
+            cols: [`OrderID`, `OrderDate`, `C_ID`, `C_Name`, `C_Phone`, `L_ID`, `L_Name`, `L_Price`, `Qty`],
+            rows: [
+              [`1`, `20-11-2024`, `C1`, `Qamar`, `123-4567`, `L1`, `Dell XPS 13`, `100000`, `1`],
+              [`2`, `21-11-2024`, `C2`, `Mahtab`, `987-6543`, `L2`, `MacBook Air`, `90000`, `2`],
+              [`3`, `22-11-2024`, `C1`, `Qamar`, `123-4567`, `L3`, `HP Spectre x360`, `120000`, `1`]
+            ]
+          }
+        ]
+      },
+      {
+        summary: `<strong>First Normal Form (1NF):</strong> Atomic values achieved and repeating Customer and Laptop groups split into separate entity tables.`,
+        tables: [
+          {
+            name: `Customer (PK: C_ID)`,
+            cols: [`C_ID`, `C_Name`, `C_Address`, `C_Phone`],
+            rows: [
+              [`C1`, `Qamar`, `House: 123`, `123-4567`],
+              [`C2`, `Mahtab`, `House: 456`, `987-6543`],
+              [`C3`, `Chaand`, `House: 789`, `543-2109`]
+            ]
+          },
+          {
+            name: `Laptop (PK: L_ID)`,
+            cols: [`L_ID`, `L_Name`, `L_Price`, `L_Brand`],
+            rows: [
+              [`L1`, `Dell XPS 13`, `100000`, `Dell`],
+              [`L2`, `MacBook Air`, `90000`, `Apple`],
+              [`L3`, `HP Spectre x360`, `120000`, `HP`]
+            ]
+          },
+          {
+            name: `Order`,
+            cols: [`OrderID`, `OrderDate`, `C_ID`, `L_ID`, `Quantity`],
+            rows: [
+              [`1`, `20-11-2024`, `C1`, `L1`, `1`],
+              [`2`, `21-11-2024`, `C2`, `L2`, `2`],
+              [`3`, `22-11-2024`, `C1`, `L3`, `1`]
+            ]
+          }
+        ]
+      },
+      {
+        summary: `<strong>Second Normal Form (2NF):</strong> Partial dependencies removed—<code>OrderDate</code> depends solely on <code>OrderID</code>, so it moves to <code>OrderDetails</code>.`,
+        tables: [
+          {
+            name: `OrderDetails (PK: OrderID)`,
+            cols: [`OrderID`, `OrderDate`],
+            rows: [
+              [`1`, `20-11-2024`],
+              [`2`, `21-11-2024`],
+              [`3`, `22-11-2024`]
+            ]
+          },
+          {
+            name: `Order (FKs: OrderID, C_ID, L_ID)`,
+            cols: [`OrderID`, `C_ID`, `L_ID`, `Quantity`],
+            rows: [
+              [`1`, `C1`, `L1`, `1`],
+              [`2`, `C2`, `L2`, `2`],
+              [`3`, `C1`, `L3`, `1`]
+            ]
+          }
+        ]
+      },
+      {
+        summary: `<strong>Third Normal Form (3NF):</strong> Transitive dependencies eliminated—every non-key attribute depends directly on its own table’s primary key across 4 cleanly linked tables.`,
+        tables: [
+          {
+            name: `Customer (PK: C_ID)`,
+            cols: [`C_ID`, `C_Name`, `C_Phone`],
+            rows: [[`C1`, `Qamar`, `123-4567`], [`C2`, `Mahtab`, `987-6543`], [`C3`, `Chaand`, `543-2109`]]
+          },
+          {
+            name: `Laptop (PK: L_ID)`,
+            cols: [`L_ID`, `L_Name`, `L_Price`, `L_Brand`],
+            rows: [[`L1`, `Dell XPS 13`, `100000`, `Dell`], [`L2`, `MacBook Air`, `90000`, `Apple`], [`L3`, `HP Spectre x360`, `120000`, `HP`]]
+          },
+          {
+            name: `OrderDetails (PK: OrderID)`,
+            cols: [`OrderID`, `OrderDate`],
+            rows: [[`1`, `20-11-2024`], [`2`, `21-11-2024`], [`3`, `22-11-2024`]]
+          },
+          {
+            name: `Order (FKs: OrderID, C_ID, L_ID)`,
+            cols: [`OrderID`, `C_ID`, `L_ID`, `Quantity`],
+            rows: [[`1`, `C1`, `L1`, `1`], [`2`, `C2`, `L2`, `2`], [`3`, `C1`, `L3`, `1`]]
+          }
+        ]
+      }
+    ];
+
+    function setNormStep(idx, btn) {
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll('.choice-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+        btn.classList.add('active');
+      }
+      var step = normData[idx];
+      var exp = document.getElementById('norm-explanation');
+      var cont = document.getElementById('norm-tables-container');
+      if (exp && step) exp.innerHTML = step.summary;
+      if (cont && step) {
+        cont.innerHTML = step.tables.map(function (tbl) {
+          var ths = tbl.cols.map(function (c) { return `<th>${c}</th>`; }).join('');
+          var trs = tbl.rows.map(function (r) {
+            return `<tr>${r.map(function (cell) { return `<td>${cell}</td>`; }).join('')}</tr>`;
+          }).join('');
+          return (
+            `<div class="table-wrap">` +
+            `<div style="padding: var(--space-xs) var(--space-md); font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; background: var(--secondary-soft); color: var(--secondary);">${tbl.name}</div>` +
+            `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>` +
+            `</div>`
+          );
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // UNIT 4: HYPOTHESIS TESTING & OVERFITTING LAB
+    // =========================================================================
+    function updateHypothesisLab() {
+      var pEl = document.getElementById('u4-pvalue-slider');
+      var aEl = document.getElementById('u4-alpha-select');
+      var pDisp = document.getElementById('u4-p-val');
+      var res = document.getElementById('u4-hyp-result');
+      if (!pEl || !aEl || !res) return;
+
+      var p = parseFloat(pEl.value);
+      var alpha = parseFloat(aEl.value);
+      if (pDisp) pDisp.textContent = p.toFixed(3);
+
+      var reject = p < alpha;
+      var strength = p < 0.01
+        ? `Very strong evidence against the Null Hypothesis (H₀).`
+        : (reject ? `Sufficient evidence against H₀ at α = ${alpha}.` : `Insufficient evidence against H₀; observed difference may be due to chance.`);
+
+      res.innerHTML =
+        `<span class="tag ${reject ? 'tag-green' : 'tag-red'}">${reject ? 'Reject Null Hypothesis (Accept H₁)' : 'Fail to Reject Null Hypothesis (Keep H₀)'}</span>` +
+        `<p style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);"><strong>Decision Rule:</strong> <code>p (${p.toFixed(3)}) ${reject ? '<' : '>='} α (${alpha.toFixed(2)})</code></p>` +
+        `<p style="font-size: 0.92rem; color: var(--on-surface-variant);">${strength}</p>`;
+    }
+
+    var fitModes = {
+      underfit: {
+        tag: `Underfitting`,
+        tagClass: `tag-red`,
+        title: `Model Too Simple / Lacks Features`,
+        body: `Performs poorly on both training data and unseen test data because it misses underlying signal (e.g., ignoring key features so a classifier cannot distinguish cats from dogs).`,
+        fix: `Fix: Add richer features via Feature Engineering or increase model capacity.`
+      },
+      balanced: {
+        tag: `Optimal Fit`,
+        tagClass: `tag-green`,
+        title: `Generalizes Cleanly to Test Data`,
+        body: `Captures true patterns from training data without memorizing background noise, yielding strong Accuracy, Precision, and Recall on unseen test data.`,
+        fix: `Validation: Confirmed on held-out Test Data via Train-Test Split.`
+      },
+      overfit: {
+        tag: `Overfitting`,
+        tagClass: `tag-red`,
+        title: `Memorizes Training Noise`,
+        body: `Model is overly complex—scores high on training data but fails on new data (e.g., assuming all cats require a white background seen in training images).`,
+        fix: `Fix: Apply Regularization, gather more diverse training data, or simplify features.`
+      }
+    };
+
+    function setFitMode(mode, btn) {
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll('.choice-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+        btn.classList.add('active');
+      }
+      var info = fitModes[mode];
+      var card = document.getElementById('u4-fit-card');
+      if (card && info) {
+        card.innerHTML =
+          `<span class="tag ${info.tagClass}">${info.tag}</span>` +
+          `<h4 style="margin: var(--space-xs) 0;">${info.title}</h4>` +
+          `<p style="font-size: 0.92rem; margin-bottom: var(--space-xs);">${info.body}</p>` +
+          `<p style="font-size: 0.88rem; color: var(--secondary); font-weight: 600;">${info.fix}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // UNIT 5: AI -> ML -> NN -> DL EXPLORER
+    // =========================================================================
+    var aiLayers = {
+      ai: {
+        tag: `Broadest Umbrella`,
+        title: `Artificial Intelligence (AI)`,
+        desc: `Encompasses any computational technique enabling machines to mimic human intelligence—including both fixed rule-based systems and adaptive learning models.`,
+        apps: `Examples: Expert systems, search agents, game-playing AI, robotics.`
+      },
+      ml: {
+        tag: `Subset of AI`,
+        title: `Machine Learning (ML)`,
+        desc: `Algorithms that automatically learn patterns from data and improve with experience rather than relying on manually coded if-then rules.`,
+        apps: `Examples: Spam filtering, predictive analytics, medical risk scoring, credit fraud checks.`
+      },
+      nn: {
+        tag: `Subset of ML`,
+        title: `Neural Networks`,
+        desc: `Computational models inspired by the human brain’s interconnected neurons to recognize complex patterns and make intelligent predictions.`,
+        apps: `Examples: Image recognition, stock market prediction, weather forecasting.`
+      },
+      dl: {
+        tag: `Specialized Neural Networks`,
+        title: `Deep Learning (DL)`,
+        desc: `Uses neural networks with multiple hidden layers to process massive datasets directly, improving accuracy as data scales.`,
+        apps: `Examples: Natural Language Processing (NLP), Language Translation, Self-Driving Cars, Healthcare Diagnostics, Strategic Games (Chess).`
+      }
+    };
+
+    function selectAiLayer(key) {
+      var keys = ['ai', 'ml', 'nn', 'dl'];
+      for (var i = 0; i < keys.length; i++) {
+        var b = document.getElementById('ai-btn-' + keys[i]);
+        if (b) {
+          if (keys[i] === key) b.classList.add('active');
+          else b.classList.remove('active');
+        }
+      }
+      var info = aiLayers[key];
+      var box = document.getElementById('u5-ai-detail');
+      if (box && info) {
+        box.innerHTML =
+          `<span class="tag">${info.tag}</span>` +
+          `<h4 style="margin: var(--space-xs) 0;">${info.title}</h4>` +
+          `<p style="font-size: 0.92rem; margin-bottom: var(--space-xs);">${info.desc}</p>` +
+          `<p style="font-size: 0.9rem; color: var(--secondary); font-weight: 600;">${info.apps}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // UNIT 6: CYBERSECURITY & COLLABORATION SCENARIO MATRIX
+    // =========================================================================
+    var u6Scenarios = {
+      school: {
+        title: `Protecting School Student Data with Smooth Access`,
+        control: `Use Encryption + Role-Based Access Control`,
+        why: `Disabling the internet or sharing passwords disrupts learning and compromises integrity; encrypting stored records while enforcing authorized access controls balances usability and confidentiality.`
+      },
+      phishing: {
+        title: `Reducing Organizational Phishing Attacks First`,
+        control: `Employee Awareness Training`,
+        why: `Human error is the primary entry point for phishing; training staff to verify sender domains and suspicious requests prevents credential theft before technical filters are tested.`
+      },
+      messaging: {
+        title: `Designing a Secure Messaging Application`,
+        control: `End-to-End Encryption`,
+        why: `Ensures only the sender and intended recipient can decipher messages—blocking Man-in-the-Middle (MitM) interception in transit.`
+      },
+      accounts: {
+        title: `Strongest Protection for Sensitive Online Accounts`,
+        control: `Password + 2FA with Biometric Verification`,
+        why: `Combines knowledge (password), possession (one-time code), and inherence (biometrics), stopping attackers even if a password leaks.`
+      },
+      remote: {
+        title: `Supporting Equal Information Access in Remote Areas`,
+        control: `Community Information Centers`,
+        why: `Bridges connectivity and hardware gaps in underserved regions so citizens gain equitable access to educational and civic resources.`
+      },
+      team: {
+        title: `Effective Software Design Team Collaboration`,
+        control: `Chat + File Sharing + Video Meetings`,
+        why: `Combines asynchronous document versioning, quick messaging, and synchronous video walkthroughs for distributed teams.`
+      }
+    };
+
+    function selectU6Scenario(key, btn) {
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll('.choice-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+        btn.classList.add('active');
+      }
+      var s = u6Scenarios[key];
+      var out = document.getElementById('u6-scenario-output');
+      if (out && s) {
+        out.innerHTML =
+          `<span class="tag tag-green">Recommended Strategy</span>` +
+          `<h4 style="margin: var(--space-xs) 0;">${s.title}</h4>` +
+          `<p style="font-size: 1rem; font-weight: 700; color: var(--secondary); margin-bottom: var(--space-xs);">${s.control}</p>` +
+          `<p style="font-size: 0.92rem;">${s.why}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // UNIT 7: ARTIFACT FORMAT ADVISOR
+    // =========================================================================
+    function updateArtifactAdvisor() {
+      var dataEl = document.getElementById('u7-data-select');
+      var audEl = document.getElementById('u7-aud-select');
+      var out = document.getElementById('u7-advisor-output');
+      if (!dataEl || !audEl || !out) return;
+
+      var d = dataEl.value;
+      var a = audEl.value;
+      var formatMap = {
+        'quant-students': `Interactive Chart Essay (Bar/Line visualizations with plain-language annotations)`,
+        'quant-exec': `Executive Scorecard & KPI Brief (Headline figures, summary tables, concise takeaways)`,
+        'quant-tech': `Statistical Report & Reproducible Notebook (Dataset methodology, p-values, confidence intervals)`,
+        'qual-students': `Illustrated Case-Study Guide (Structured narrative with pull quotes and context)`,
+        'qual-exec': `Policy Dossier & Recommendation Memo (Thematic findings mapped to action items)`,
+        'qual-tech': `Annotated Evidence Repository (Coded interview themes and methodological notes)`,
+        'proc-students': `Step-by-Step Interactive Walkthrough (Numbered badges, live diagram, self-check)`,
+        'proc-exec': `Workflow Architecture Overview (High-level system schematic and resource summary)`,
+        'proc-tech': `Technical Specification & Flowchart (State transitions, edge cases, complexity bounds)`
+      };
+      var rec = formatMap[`${d}-${a}`] || `Structured Digital Research Artifact`;
+      out.innerHTML =
+        `<span class="label">Recommended Digital Artifact</span>` +
+        `<h4 style="margin: var(--space-xs) 0; color: var(--secondary);">${rec}</h4>` +
+        `<p style="font-size: 0.88rem; color: var(--on-surface-variant);">Always verify sources via advanced search and conclude with clear insights and implications.</p>`;
+    }
+
+    // =========================================================================
+    // UNIT 8: ITERATIVE MVP PHASE EXPLORER
+    // =========================================================================
+    var mvpPhases = [
+      {
+        title: `1. Initial Planning`,
+        body: `Define the core problem and target audience—focusing only on the specific group that closely matches the product's primary value before investing heavily.`
+      },
+      {
+        title: `2. Requirements Analysis & Design`,
+        body: `Move from paper sketches and wireframes to interactive high-fidelity prototypes while deliberately avoiding unnecessary features early.`
+      },
+      {
+        title: `3. Implementation`,
+        body: `Build the bare-bones Minimum Viable Product (MVP) cleanly so early adopters can accomplish the core workflow reliably.`
+      },
+      {
+        title: `4. Testing & Soft Launch`,
+        body: `Release first in one city or to a closed group (Soft Launch). Gather qualitative insight via User Interviews and quantitative behavioral data (clicks, time spent, conversion rates) via tools like Hotjar.`
+      },
+      {
+        title: `5. Feedback-Driven Iteration & Scaling`,
+        body: `Feed test insights back into design changes, verify scalability under growing user loads without crashes, and adapt to local regulations and cultures (as Uber learned globally).`
+      }
+    ];
+
+    function selectMvpPhase(idx, btn) {
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll('.choice-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+        btn.classList.add('active');
+      }
+      var p = mvpPhases[idx];
+      var out = document.getElementById('u8-phase-output');
+      if (out && p) {
+        out.innerHTML =
+          `<span class="label">Cyclical MVP Stage</span>` +
+          `<h4 style="margin: var(--space-xs) 0;">${p.title}</h4>` +
+          `<p style="font-size: 0.92rem;">${p.body}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // EXAM BLUEPRINT CHART (Chart.js)
+    // =========================================================================
+    function renderBlueprintChart() {
+      var ctx = document.getElementById('blueprintChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            `Unit 1: Computer Systems`,
+            `Unit 2: CT & Algorithms`,
+            `Unit 3: Programming`,
+            `Unit 4: Data & Analysis`,
+            `Unit 5: Applications of CS`,
+            `Unit 6: Impacts of Computing`,
+            `Unit 7: Digital Literacy`,
+            `Unit 8: Entrepreneurship`
+          ],
+          datasets: [
+            {
+              label: `Allocated Marks (Out of 137 Total)`,
+              data: [25, 22, 12, 22, 16, 18, 16, 6],
+              backgroundColor: [
+                getCssToken('--data-1'),
+                getCssToken('--data-1'),
+                getCssToken('--data-3'),
+                getCssToken('--data-1'),
+                getCssToken('--data-2'),
+                getCssToken('--data-2'),
+                getCssToken('--data-2'),
+                getCssToken('--data-4')
+              ],
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 28,
+              title: { display: true, text: 'Model Paper Marks' }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER-WISE PRACTICE QUIZ (16 CURRICULUM QUESTIONS)
+    // =========================================================================
+    var quizQuestions = [
+      {
+        id: `q1`, unit: 1, bloom: `Understanding`,
+        q: `Why is multi-factor authentication (MFA) often seen as a trade-off between security and usability?`,
+        opts: [`It is expensive to implement`, `It improves system speed`, `It increases security but can slow down user access`, `It removes the need for encryption`],
+        ans: 2,
+        exp: `MFA strengthens security with extra verification steps, at the cost of extra user steps and slower access.`
+      },
+      {
+        id: `q2`, unit: 1, bloom: `Knowledge`,
+        q: `Which practice best supports Confidentiality in a hospital's patient records system?`,
+        opts: [`Ensuring the system is always online`, `Allowing only authorized doctors to access patient data`, `Letting patients edit clinical logs freely`, `Encrypting data for public access`],
+        ans: 1,
+        exp: `Confidentiality ensures sensitive records are accessible only to authorized personnel.`
+      },
+      {
+        id: `q3`, unit: 2, bloom: `Knowledge`,
+        q: `What is the space complexity of the recursive Binary Search algorithm?`,
+        opts: [`O(1)`, `O(n)`, `O(log n)`, `O(n²)`],
+        ans: 2,
+        exp: `Each recursive halving step adds a frame to the call stack, giving O(log n) space complexity.`
+      },
+      {
+        id: `q4`, unit: 2, bloom: `Understanding`,
+        q: `What is the main advantage of a doubly linked list over a singly linked list?`,
+        opts: [`Random access by index`, `Uses less memory`, `Allows traversal in both directions`, `Faster arithmetic operations`],
+        ans: 2,
+        exp: `Doubly linked lists store both prev and next pointers, enabling forward and backward traversal.`
+      },
+      {
+        id: `q5`, unit: 3, bloom: `Analyzing`,
+        q: `Consider: def show(): print("Python"). What will this function return when called?`,
+        opts: [`"Python"`, `0`, `None`, `Error`],
+        ans: 2,
+        exp: `Without an explicit return statement, a Python function prints the string and returns None.`
+      },
+      {
+        id: `q6`, unit: 3, bloom: `Analyzing`,
+        q: `In Python, if x > 5 followed by print("Hello") fails before execution, what is the cause?`,
+        opts: [`Logical error`, `Missing colon (Syntax error)`, `Missing variable`, `Wrong comparison operator`],
+        ans: 1,
+        exp: `Omitting the colon after an if condition produces a SyntaxError caught prior to execution.`
+      },
+      {
+        id: `q7`, unit: 4, bloom: `Understanding`,
+        q: `When is the alternative hypothesis (H₁) accepted in significance testing?`,
+        opts: [`When p-value < significance level (α)`, `When p-value > significance level`, `Always`, `Never`],
+        ans: 0,
+        exp: `A p-value smaller than α provides strong enough evidence against the null hypothesis to reject H₀ and accept H₁.`
+      },
+      {
+        id: `q8`, unit: 4, bloom: `Knowledge`,
+        q: `Which metric specifically evaluates a machine learning model's ability to identify actual positives correctly?`,
+        opts: [`Recall`, `Accuracy`, `Precision`, `R-squared`],
+        ans: 0,
+        exp: `Recall measures the proportion of true positive cases that the model correctly identifies.`
+      },
+      {
+        id: `q9`, unit: 5, bloom: `Understanding`,
+        q: `How do Neural Networks and Deep Learning relate within Artificial Intelligence?`,
+        opts: [`Deep Learning is broader than AI`, `AI ⊃ Machine Learning ⊃ Neural Networks ⊃ Deep Learning`, `Neural Networks replace all ML`, `Deep Learning uses only rule-based trees`],
+        ans: 1,
+        exp: `Deep Learning is a specialized form of Neural Networks (multiple hidden layers), which is a subset of ML inside AI.`
+      },
+      {
+        id: `q10`, unit: 5, bloom: `Application`,
+        q: `Which technology provides tamper-evident distributed ledgers suitable for transparent land or supply records in Pakistan?`,
+        opts: [`Blockchain`, `On-screen keyboards`, `Bubble Sort`, `Incognito browsing`],
+        ans: 0,
+        exp: `Unit 5 highlights Blockchain applications in Pakistan for secure, transparent record-keeping and transactions.`
+      },
+      {
+        id: `q11`, unit: 6, bloom: `Creativity`,
+        q: `To reduce phishing attacks in an organization, which strategy should be implemented first?`,
+        opts: [`Faster internet`, `Employee awareness training`, `Disable all emails`, `Use shorter passwords`],
+        ans: 1,
+        exp: `Employee training prevents users from falling for deceptive phishing messages in the first place.`
+      },
+      {
+        id: `q12`, unit: 6, bloom: `Creativity`,
+        q: `If personal data is frequently lost due to cyber-attacks, which system should be developed?`,
+        opts: [`Manual paper records`, `Automatic backup and recovery system`, `Public unencrypted storage`, `Open-access server`],
+        ans: 1,
+        exp: `Automatic backup and recovery guarantees data availability and rapid restoration after attacks.`
+      },
+      {
+        id: `q13`, unit: 7, bloom: `Understanding`,
+        q: `Which three factors determine the choice of digital tools for communicating research conclusions?`,
+        opts: [`Font size, screen color, battery life`, `Nature of research, type of data, and target audience`, `Server RAM, CPU clock, cable length`, `Price of software only`],
+        ans: 1,
+        exp: `Unit 7 specifies selecting digital tools based on the nature of research, type of data, and target audience.`
+      },
+      {
+        id: `q14`, unit: 7, bloom: `Knowledge`,
+        q: `What is the primary purpose of creating a digital artifact in Unit 7?`,
+        opts: [`To answer a research question and communicate conclusions clearly`, `To replace database keys`, `To run hardware diagnostics`, `To hide search results`],
+        ans: 0,
+        exp: `Digital artifacts synthesize advanced search findings to answer a research question and present conclusions.`
+      },
+      {
+        id: `q15`, unit: 8, bloom: `Understanding`,
+        q: `Which launch method releases a Minimum Viable Product in one city or to a closed group first?`,
+        opts: [`Global launch`, `Soft launch`, `Feature freeze`, `Manual rollout`],
+        ans: 1,
+        exp: `A soft launch validates an MVP with a limited group or region to gather feedback at low risk.`
+      },
+      {
+        id: `q16`, unit: 8, bloom: `Analysis`,
+        q: `Which issue should be prioritized first during MVP prototype refinement?`,
+        opts: [`Navigation errors causing task failure`, `Minor color mismatches`, `Font style preferences`, `Background photo choices`],
+        ans: 0,
+        exp: `Functional blockers like navigation errors that cause users to fail tasks take top priority over cosmetic tweaks.`
+      }
+    ];
+
+    function renderQuizList() {
+      var filterEl = document.getElementById('quiz-unit-filter');
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var unitFilter = filterEl ? filterEl.value : 'all';
+      var filtered = quizQuestions.filter(function (item) {
+        return unitFilter === 'all' || String(item.unit) === unitFilter;
+      });
+
+      container.innerHTML = filtered.map(function (item) {
+        var userChoice = appState.quizAnswers[item.id];
+        var isAnswered = typeof userChoice === 'number';
+        var optsHtml = item.opts.map(function (opt, idx) {
+          var cls = 'quiz-opt';
+          if (isAnswered) {
+            if (idx === item.ans) cls += ' correct';
+            else if (idx === userChoice) cls += ' incorrect';
+          }
+          var letter = ['A', 'B', 'C', 'D'][idx];
+          return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz('${item.id}', ${idx})"><strong>${letter}.</strong> <span>${opt}</span></button>`;
+        }).join('');
+
+        var feedbackHtml = '';
+        if (isAnswered) {
+          var ok = userChoice === item.ans;
+          feedbackHtml = `<div class="quiz-feedback ${ok ? 'ok' : 'bad'}"><strong>${ok ? 'Correct:' : 'Review:'}</strong> ${item.exp}</div>`;
+        }
+
+        return (
+          `<div class="quiz-card">` +
+          `<div class="interactive-header">` +
+          `<span class="tag tag-blue">Unit 0${item.unit}</span>` +
+          `<span class="dossier-meta">Bloom: ${item.bloom}</span>` +
+          `</div>` +
+          `<div style="font-weight: 600; font-size: 1rem;">${item.q}</div>` +
+          `<div class="quiz-options">${optsHtml}</div>` +
+          feedbackHtml +
+          `</div>`
+        );
+      }).join('');
+
+      updateProgressUI();
+    }
+
+    async function answerQuiz(qid, choiceIdx) {
+      appState.quizAnswers[qid] = choiceIdx;
+      renderQuizList();
+      await saveState();
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKING, EXPORT & RESET
+    // =========================================================================
+    function updateProgressUI() {
+      var reviewedCount = appState.reviewedUnits.length;
+      var pct = Math.round((reviewedCount / 8) * 100);
+
+      var fill = document.getElementById('study-progress-fill');
+      if (fill) fill.style.width = `${pct}%`;
+
+      var heroProg = document.getElementById('hero-progress-val');
+      if (heroProg) heroProg.textContent = `${reviewedCount} / 8`;
+
+      var answeredCount = Object.keys(appState.quizAnswers).length;
+      var correctCount = 0;
+      for (var i = 0; i < quizQuestions.length; i++) {
+        var q = quizQuestions[i];
+        if (appState.quizAnswers[q.id] === q.ans) correctCount++;
+      }
+
+      var heroQuiz = document.getElementById('hero-quiz-val');
+      if (heroQuiz) {
+        heroQuiz.textContent = answeredCount === 0
+          ? `Quiz score: 0 answered · Saved automatically`
+          : `Quiz score: ${correctCount}/${answeredCount} correct · Saved automatically`;
+      }
+
+      var qBadge = document.getElementById('quiz-summary-badge');
+      if (qBadge) {
+        qBadge.textContent = `${answeredCount} / ${quizQuestions.length} Answered (${correctCount} Correct)`;
+      }
+
+      for (var u = 1; u <= 8; u++) {
+        var isRev = appState.reviewedUnits.indexOf(u) !== -1;
+        var btn = document.getElementById('review-btn-' + u);
+        var toc = document.getElementById('toc-unit-' + u);
+        if (btn) {
+          btn.textContent = isRev ? `Unit 0${u} Reviewed` : `Mark Unit 0${u} Reviewed`;
+          if (isRev) btn.classList.add('btn-reviewed');
+          else btn.classList.remove('btn-reviewed');
+        }
+        if (toc) {
+          if (isRev) toc.classList.add('reviewed');
+          else toc.classList.remove('reviewed');
+        }
+      }
+    }
+
+    async function toggleUnitReviewed(unitId) {
+      var idx = appState.reviewedUnits.indexOf(unitId);
+      if (idx === -1) {
+        appState.reviewedUnits.push(unitId);
+      } else {
+        appState.reviewedUnits.splice(idx, 1);
+      }
+      updateProgressUI();
+      await saveState();
+    }
+
+    async function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      appState = { reviewedUnits: [], quizAnswers: {} };
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progress`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      renderQuizList();
+      updateProgressUI();
+      await saveState();
+    }
+
+    function exportStudyReport() {
+      var lines = [`Unit,Title,ModelMarks,ReviewedStatus`];
+      for (var i = 0; i < UNIT_META.length; i++) {
+        var u = UNIT_META[i];
+        var status = appState.reviewedUnits.indexOf(u.id) !== -1 ? `Reviewed` : `Pending`;
+        lines.push(`Unit ${u.id},"${u.title}",${u.marks},${status}`);
+      }
+      lines.push(``);
+      lines.push(`QuizSummary,TotalQuestions,Answered,Correct`);
+      var answeredCount = Object.keys(appState.quizAnswers).length;
+      var correctCount = 0;
+      for (var j = 0; j < quizQuestions.length; j++) {
+        if (appState.quizAnswers[quizQuestions[j].id] === quizQuestions[j].ans) correctCount++;
+      }
+      lines.push(`SelfCheck,${quizQuestions.length},${answeredCount},${correctCount}`);
+      var csv = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'grade12_cs_study_summary_amk.csv'
+        });
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initCompendium() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.reviewedUnits)) appState.reviewedUnits = saved.reviewedUnits;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        // Fallback to fresh state
+      }
+
+      renderU1Analyzer();
+      renderTreeState();
+      renderStackQueue();
+      updateBigOChart(1000);
+      setNormStep(0, document.querySelector('#norm-steps .choice-btn'));
+      updateHypothesisLab();
+      setFitMode('balanced', null);
+      selectAiLayer('dl');
+      selectU6Scenario('school', null);
+      updateArtifactAdvisor();
+      selectMvpPhase(0, null);
+      renderBlueprintChart();
+      renderQuizList();
+      updateProgressUI();
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initCompendium);
+  </script>
+
+  <script>
+  (function () {
+    var dash = document.getElementById('dash'), btn = document.getElementById('dash-toggle');
+    function open(v) { dash.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); }
+    btn.onclick = function () { open(!dash.classList.contains('open')); };
+    dash.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+    var links = [].slice.call(dash.querySelectorAll('nav a'));
+    function spy() {
+      var cur = null;
+      links.forEach(function (a) { var el = document.querySelector(a.getAttribute('href')); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) cur = a; });
+      links.forEach(function (a) { a.classList.toggle('active', a === cur); });
+    }
+    
+    var original = window.updateProgressUI;
+    function sync() {
+      if (typeof appState === 'undefined') return;
+      var n = appState.reviewedUnits.length;
+      document.getElementById('dash-units').textContent = n + ' / 8';
+      document.getElementById('dash-bar').value = n;
+      document.getElementById('dash-quiz').textContent = Object.keys(appState.quizAnswers).length;
+    }
+    if (original) window.updateProgressUI = function () { original(); sync(); };
+  })();
+  </script>
+<nav id="tabs" aria-label="Quick navigation"><a href="#home">⌂ Home</a><button type="button" id="tab-menu">☰ Units</button><a href="#practice-bank">✓ Quiz</a></nav>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var colors = ['#2457a6','#0b7a69','#6b3fa0','#b45309','#c2416b','#0e7490','#4f46e5','#b91c1c','#1d3461','#0b6e75'];
+  /* each scene: points [x,y,z] and edges [i,j] */
+  function scene(n) {
+    var P = [], E = [], i, j, a;
+    function pt(x, y, z) { P.push([x, y, z]); return P.length - 1; }
+    function ring(r, y, k) { var f = P.length; for (var i = 0; i < k; i++) { var t = i / k * 6.283; pt(r * Math.cos(t), y, r * Math.sin(t)); E.push([f + i, f + (i + 1) % k]); } return f; }
+    if (n === 1) { /* security shield */
+      var o = [[-1,-.9],[0,-1.15],[1,-.9],[.85,.3],[0,1.15],[-.85,.3]];
+      [-.25,.25].forEach(function (z) { var f = P.length; o.forEach(function (q, i) { pt(q[0], q[1], z); E.push([f + i, f + (i + 1) % 6]); }); });
+      for (i = 0; i < 6; i++) E.push([i, i + 6]);
+      a = pt(-.45, 0, .35); j = pt(-.1, .35, .35); E.push([a, j], [j, pt(.5, -.35, .35)]);
+    } else if (n === 2) { /* binary tree */
+      for (i = 1; i < 16; i++) { var d = Math.floor(Math.log2(i)), w = 1 << d; pt((i - w + .5) / w * 3 - 1.5, d * .65 - 1, (i % 2 ? .3 : -.3) * (d > 0)); if (i > 1) E.push([Math.floor(i / 2) - 1, i - 1]); }
+    } else if (n === 3) { /* database */
+      [-.9,-.3,.3,.9].forEach(function (y) { ring(.9, y, 16); });
+      for (i = 0; i < 48; i += 4) E.push([i, i + 16]);
+    } else if (n === 4) { /* data bars */
+      [.6,1,.8,1.5,1.9].forEach(function (h, i) { var x = i * .6 - 1.4, f = P.length; [1, 1 - h].forEach(function (y) { pt(x, y, -.2); pt(x + .35, y, -.2); pt(x + .35, y, .2); pt(x, y, .2); }); for (var k = 0; k < 4; k++) E.push([f + k, f + (k + 1) % 4], [f + 4 + k, f + 4 + (k + 1) % 4], [f + k, f + 4 + k]); });
+    } else if (n === 5) { /* neural network */
+      var L = [3, 5, 5, 2], prev = [];
+      L.forEach(function (c, l) { var cur = []; for (var i = 0; i < c; i++) { var id = pt(l - 1.5, (i - (c - 1) / 2) * .45, i % 2 ? .35 : -.35); cur.push(id); prev.forEach(function (q) { E.push([q, id]); }); } prev = cur; });
+    } else if (n === 6) { /* collaboration network */
+      ring(1.4, 0, 8); a = pt(0, 0, 0); for (i = 0; i < 8; i++) E.push([a, i]); ring(.55, -.8, 6); ring(.55, .8, 6);
+    } else if (n === 7) { /* layered artifacts */
+      [-.8, 0, .8].forEach(function (y, l) { var f = P.length, r = 1.2 - l * .1; [[-r,-r*.7],[r,-r*.7],[r,r*.7],[-r,r*.7]].forEach(function (q, i) { pt(q[0], y, q[1]); E.push([f + i, f + (i + 1) % 4]); }); });
+      for (i = 0; i < 8; i++) E.push([i, i + 4]);
+    } else { /* rising iteration spiral */
+      for (i = 0; i < 50; i++) { var r = .3 + i * .022, t = i * .42; pt(r * Math.cos(t), 1.1 - i * .044, r * Math.sin(t)); if (i) E.push([i - 1, i]); }
+    }
+    return { P: P, E: E };
+  }
+  var list = [];
+  function fit(c) { var d = Math.min(devicePixelRatio || 1, 3), W = c.clientWidth, H = c.clientHeight; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = W * d; c.height = H * d; } var g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); return [g, W, H]; }
+  function draw(o, t) {
+    var f = fit(o.c), g = f[0], W = f[1], H = f[2], R = Math.min(W / 4, H / 3.1), cs = Math.cos(t * .5), sn = Math.sin(t * .5);
+    var Q = o.s.P.map(function (p) { var x = p[0] * cs + p[2] * sn, z = p[2] * cs - p[0] * sn, y = p[1] * .94 - z * .34; z = z * .94 + p[1] * .34; var k = 4 / (4 - z); return { x: W / 2 + x * R * k, y: H / 2 + y * R * k, k: k }; });
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(143,211,209,.55)';
+    o.s.E.forEach(function (e, i) { var a = Q[e[0]], b = Q[e[1]]; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); if (i % 4 === 0) { var u = (t * .6 + i * .13) % 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, 2.5, 0, 7); g.fill(); } });
+    Q.forEach(function (q) { g.fillStyle = 'rgba(255,196,61,.2)'; g.beginPath(); g.arc(q.x, q.y, 9 * q.k, 0, 7); g.fill(); g.fillStyle = '#ffc43d'; g.beginPath(); g.arc(q.x, q.y, 4 * q.k, 0, 7); g.fill(); });
+  }
+
+  var main = document.querySelector('main.page-grid');
+  var ids = [1,2,3,4,5,6,7,8].map(function (n) { return 'unit-' + n; }).concat('exam-blueprint', 'practice-bank');
+  var banners = [];
+  ids.forEach(function (id, i) {
+    var el = document.getElementById(id); el.style.setProperty('--u', colors[i]);
+    var card = document.getElementById('toc-' + id); if (card) card.style.setProperty('--u', colors[i]);
+    var c = document.createElement('canvas'); c.className = 'banner'; c.setAttribute('aria-hidden', 'true'); el.prepend(c);
+    banners[i] = { c: c, s: scene([1,2,3,4,5,6,7,8,4,7][i]), t: .6 };
+  });
+  var pager = document.createElement('nav'); pager.id = 'pager';
+  main.insertBefore(pager, main.querySelector('footer'));
+  var current = -1;
+  function show() {
+    var id = location.hash.slice(1); current = ids.indexOf(id);
+    [].forEach.call(main.children, function (el) {
+      if (el.tagName === 'FOOTER' || el === pager) return;
+      var on = current < 0 ? ids.indexOf(el.id) < 0 : el.id === id;
+      el.classList.toggle('hide', !on); el.classList.toggle('view-in', on);
+    });
+    pager.innerHTML = current < 0 ? '<a href="#unit-1">Start Unit 1 →</a>' : '<a href="#' + (ids[current - 1] || 'home') + '">← Previous</a><a href="#' + (ids[current + 1] || 'home') + '">Next →</a>';
+    document.querySelectorAll('#dash nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    document.getElementById('dash').classList.remove('open');
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (current >= 0) draw(banners[current], banners[current].t);
+    dispatchEvent(new Event('resize'));
+  }
+  document.getElementById('tab-menu').onclick = function () { document.getElementById('dash').classList.toggle('open'); };
+  addEventListener('hashchange', show);
+  (function () {
+  /* rotating 3D unit globe */
+  var c = document.getElementById('orb'); if (!c) return;
+  var g = c.getContext('2d'), W, H, ry = 0, rx = -.3, drag = null, moved = 0, seen = true, hits = [];
+  function sphere(n) { var a = []; for (var i = 0; i < n; i++) { var y = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - y * y), t = i * 2.39996; a.push([q * Math.cos(t), y, q * Math.sin(t)]); } return a; }
+  var dots = sphere(90), units = sphere(8);
+  function size() { var d = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); }
+  function proj(p) {
+    var x = p[0] * Math.cos(ry) + p[2] * Math.sin(ry), z = p[2] * Math.cos(ry) - p[0] * Math.sin(ry);
+    var y = p[1] * Math.cos(rx) - z * Math.sin(rx); z = z * Math.cos(rx) + p[1] * Math.sin(rx);
+    var k = 3 / (3 - z), R = Math.min(W, H) * .32;
+    return { x: W / 2 + x * R * k, y: H / 2 + y * R * k, z: z, k: k };
+  }
+  function ball(q, r, col) { var f = g.createRadialGradient(q.x - r / 3, q.y - r / 3, 1, q.x, q.y, r); f.addColorStop(0, '#fff'); f.addColorStop(.35, col); f.addColorStop(1, '#10204a'); g.fillStyle = f; g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fill(); }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    var P = dots.map(proj);
+    g.strokeStyle = 'rgba(143,211,209,.2)';
+    for (var i = 0; i < 90; i++) for (var j = i + 1; j < 90; j++) {
+      var a = dots[i], b = dots[j];
+      if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < .45) { g.beginPath(); g.moveTo(P[i].x, P[i].y); g.lineTo(P[j].x, P[j].y); g.stroke(); }
+    }
+    P.forEach(function (q) { g.fillStyle = 'rgba(143,211,209,' + (.35 + (q.z + 1) * .3) + ')'; g.fillRect(q.x - 1, q.y - 1, 2.5 * q.k, 2.5 * q.k); });
+    hits = units.map(function (p, i) { var q = proj([p[0] * 1.15, p[1] * 1.15, p[2] * 1.15]); q.n = i + 1; return q; }).sort(function (a, b) { return a.z - b.z; });
+    hits.forEach(function (q) { var r = 18 * q.k; ball(q, r, '#ffc43d'); g.fillStyle = '#14213d'; g.font = '700 ' + 15 * q.k + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q.n, q.x, q.y); });
+  }
+  c.onpointerdown = function (e) { drag = [e.clientX, e.clientY]; moved = 0; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = function (e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; ry += dx * .008; rx = Math.max(-1.2, Math.min(1.2, rx - dy * .008)); moved += Math.abs(dx) + Math.abs(dy); drag = [e.clientX, e.clientY]; draw(); };
+  c.onpointercancel = function () { drag = null; };
+  c.onpointerup = function (e) {
+    drag = null; if (moved > 8) return;
+    var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    for (var i = hits.length - 1; i >= 0; i--) if (Math.hypot(x - hits[i].x, y - hits[i].y) < 26) { location.hash = 'unit-' + hits[i].n; break; }
+  };
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(c);
+  addEventListener('resize', size); size();
+  (function loop() { if (seen && !drag && !still) { ry += .004; draw(); } requestAnimationFrame(loop); })();
+  })();
+  show();
+  var last = 0;
+  (function loop(now) {
+    var dt = Math.min((now - last) / 1000 || 0, .05); last = now;
+    if (current >= 0 && !still) { var b = banners[current]; b.t += dt; draw(b, b.t); }
+    requestAnimationFrame(loop);
+  })(0);
+});
+</script>
+</body>
+</html>
