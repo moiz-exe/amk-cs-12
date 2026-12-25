@@ -3,7 +3,7 @@
 <h3 align="center">An interactive chapter-wise study website for Grade 12 Computer Science (FBISE)</h3>
 
 <p align="center">
-<a href="https://USERNAME.github.io/REPO/"><img src="https://img.shields.io/badge/Open_Website-1d3461?style=for-the-badge" alt="Open website"></a>
+<a href="https://moiz-exe.github.io/amk-cs-12/"><img src="https://img.shields.io/badge/Open_Website-1d3461?style=for-the-badge" alt="Open website"></a>
 <a href="https://whatsapp.com/channel/0029VbCam5KIt5s4rZHrgM3P"><img src="https://img.shields.io/badge/WhatsApp-0f7a43?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp channel"></a>
 <a href="https://www.youtube.com/@amk_fbise"><img src="https://img.shields.io/badge/YouTube-c4151c?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube channel"></a>
 </p>
